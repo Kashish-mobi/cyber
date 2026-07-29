@@ -1,26 +1,57 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&display=swap");
+
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  --font-inter: "Inter", sans-serif;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-primary: #000000;
+  --color-secondary: #000000;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1200px;
+  --breakpoint-2xl: 1440px;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter);
+}.container {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+@media (min-width: 640px) {
+  .container {
+    padding-inline: 40px;
+  }
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding-inline: 60px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container {
+    padding-inline: 80px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .container {
+    padding-inline: 100px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .container {
+    width: calc(100% - 160px);
+    margin-inline: 80px;
+    padding-inline: 80px;
+    box-sizing: border-box;
+  }
 }
