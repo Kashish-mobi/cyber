@@ -1,30 +1,84 @@
-import Image from "next/image";
+"use client";
+
 import { Wishlist } from "../../icons";
+import { cn } from "@/lib/cn";
+import AppImage from "./Image";
 import Button from "./Button";
-export default function ProductCard({title, price, image, id, title2 = ""}: {title: string, price: number, image: string, id: string, title2?: string}) {
-    const productId = id;
-    return (
-        <div className='relative bg-[#F6F6F6] 2xl:pt-[70px] py-[24px] px-[16px] rounded-[8px] flex flex-col items-center justify-center'>
-            {/* wishlist icon */}
-            <button className='flex items-center justify-end absolute top-[22px] right-[16px] z-10 cursor-pointer' onClick={() => {console.log("wishlist " + productId)}}>
-                <Wishlist />
-            </button>
-            {/* image */}
-            <div className='flex items-center justify-center'>
-                <Image src={image} alt={title} width={160} height={160} className='h-[160px] w-[160px] object-contain' />
-            </div>
-            <div className='flex flex-col items-center justify-center mt-[16px]'>
-                <h3 className='text-[16px] font-[500] leading-[24px] tracking-[0] text-[#000000] text-center'>{title}</h3>
-                <h4 className='text-[16px] font-[500] leading-[24px] tracking-[0] text-[#000000] text-center'>{title2}</h4>
-            </div>
-            <div className='flex items-center justify-center mt-[16px]'>
-                <p className='text-[24px] font-[600] leading-[24px] tracking-[0] text-[#000000] text-center'>${price}</p>
-            </div>
-            {/* add to cart button */}
-            <Button
-  className="h-[48px] w-full rounded-[8px] bg-[#000000] text-center text-[14px] font-[500] leading-[24px] text-[#FFFFFF] 2xl:w-[188px] mt-[24px]"
-  text="Buy Now"
-/>
-        </div>
-    )
+import Heading from "./Heading";
+import Paragraph from "./Paragraph";
+
+export type ProductCardProps = {
+  id: string;
+  title: string;
+  title2?: string;
+  price: number;
+  image: string;
+  buttonText: string;
+  currencySymbol?: string;
+  className?: string;
+  imageClassName?: string;
+  onWishlist?: (id: string) => void;
+};
+
+export default function ProductCard({
+  id,
+  title,
+  title2 = "",
+  price,
+  image,
+  buttonText,
+  currencySymbol = "$",
+  className,
+  imageClassName,
+  onWishlist,
+}: ProductCardProps) {
+  return (
+    <div
+      className={cn(
+        "relative flex flex-col items-center justify-center rounded-[8px] bg-surface-card px-[16px] py-[24px] 2xl:pt-[70px]",
+        className
+      )}
+    >
+      <button
+        type="button"
+        className="absolute top-[22px] right-[16px] z-10 flex cursor-pointer items-center justify-end"
+        onClick={() => {
+          if (onWishlist) onWishlist(id);
+          else console.log(`wishlist ${id}`);
+        }}
+      >
+        <Wishlist />
+      </button>
+
+      <div className="flex items-center justify-center">
+        <AppImage
+          src={image}
+          alt={title}
+          width={160}
+          height={160}
+          className={cn("h-[160px] w-[160px] object-contain", imageClassName)}
+        />
+      </div>
+
+      <div className="mt-[16px] flex flex-col items-center justify-center">
+        <Heading as="h3" variant="card">
+          {title}
+        </Heading>
+        {title2 ? (
+          <Heading as="h4" variant="card">
+            {title2}
+          </Heading>
+        ) : null}
+      </div>
+
+      <div className="mt-[16px] flex items-center justify-center">
+        <Paragraph variant="price">
+          {currencySymbol}
+          {price}
+        </Paragraph>
+      </div>
+
+      <Button variant="solid" text={buttonText} className="mt-[24px]" />
+    </div>
+  );
 }

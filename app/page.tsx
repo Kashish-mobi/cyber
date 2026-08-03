@@ -1,16 +1,17 @@
-import Headers from './components/Headers'
-import MainSection from './components/MainSection'
-import FeatureSection from './components/FeatureSection'
-import CategorySection from './components/CategorySection'
-import PDPSection from './components/PDPSection'
-import PopularSection from './components/PopularSection'
-import DiscountedSection from './components/DiscountedSection'
-import BannerSection from './components/BannerSection'
-import Footer from './components/Footer'
-const page = () => {
+import Header from "@/app/components/Header";
+import MainSection from "@/app/components/MainSection";
+import FeatureSection from "@/app/components/FeatureSection";
+import CategorySection from "@/app/components/CategorySection";
+import PDPSection from "@/app/components/PDPSection";
+import PopularSection from "@/app/components/PopularSection";
+import DiscountedSection from "@/app/components/DiscountedSection";
+import BannerSection from "@/app/components/BannerSection";
+import Footer from "@/app/components/Footer";
+
+export default function Page() {
   return (
     <div>
-      <Headers />
+      <Header />
       <MainSection />
       <FeatureSection />
       <CategorySection />
@@ -20,7 +21,5 @@ const page = () => {
       <BannerSection />
       <Footer />
     </div>
-  )
+  );
 }
-
-export default page

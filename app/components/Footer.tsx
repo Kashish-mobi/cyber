@@ -1,113 +1,58 @@
 import Link from "next/link";
-import {
-  Facebook,
-  Instagram,
-  Twitter,
-  Music2,
-  CompanyLogoLight,
-} from "../icons";
+import homepage from "@/data/homepage.json";
+import { CompanyLogoLight } from "../icons";
+import { getIcon, type IconName } from "@/lib/icons";
+import Heading from "./ui/Heading";
+import Paragraph from "./ui/Paragraph";
 
-const services = [
-  "Bonus program",
-  "Gift cards",
-  "Credit and payment",
-  "Service contracts",
-  "Non-cash account",
-  "Payment",
-];
+const { footer } = homepage;
 
-const buyerLinks = [
-  "Find an order",
-  "Terms of delivery",
-  "Exchange and return of goods",
-  "Guarantee",
-  "Frequently asked questions",
-  "Terms of use of the site",
-];
-
-const Footer = () => {
+export default function Footer() {
   return (
-    <footer className="bg-black text-white justify-center items-center flex">
-      <div className="container px-6 py-[72px] 2xl:pt-[104px] 2xl:pb-[144px] lg:px-0">
+    <footer className="flex items-center justify-center bg-primary text-secondary">
+      <div className="container px-6 py-[72px] lg:px-0 2xl:pt-[104px] 2xl:pb-[144px]">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-[384px_1fr] md:gap-[113px]">
-
-          {/* About */}
           <div className="flex flex-col">
             <CompanyLogoLight />
 
-            <p className="mt-[24px] max-w-[384px] text-[14px] font-[500] leading-[1.71em] text-[#CFCFCF]">
-              We are a residential interior design firm located in
-              Portland. Our boutique-studio offers more than
-            </p>
+            <Paragraph variant="footer" className="mt-[24px] max-w-[384px]">
+              {footer.description}
+            </Paragraph>
 
-            {/* Social Icons */}
             <div className="mt-auto flex items-center gap-[36.33px] pt-16 2xl:pt-[184px]">
-              <Link href="#" aria-label="Twitter">
-                <Twitter />
-              </Link>
-
-              <Link href="#" aria-label="Facebook">
-                <Facebook />
-              </Link>
-
-              <Link href="#" aria-label="TikTok">
-                <Music2 />
-              </Link>
-
-              <Link href="#" aria-label="Instagram">
-                <Instagram />
-              </Link>
+              {footer.social.map((item) => {
+                const Icon = getIcon(item.icon as IconName);
+                return (
+                  <Link key={item.label} href={item.href} aria-label={item.label}>
+                    {Icon ? <Icon /> : null}
+                  </Link>
+                );
+              })}
             </div>
           </div>
 
-          {/* Services + Buyer Assistance */}
-          <div className="grid grid-cols-1 justify-center text-center md:text-left md:grid-cols-[1fr_1fr] gap-[32px]">
-
-            {/* Services */}
-            <div>
-              <h3 className="mb-[8px] text-[16px] leading-[16px] font-[600] tracking-[0px]">
-                Services
-              </h3>
-
-              <ul className="space-y-[8px]">
-                {services.map((item) => (
-                  <li key={item}>
-                    <Link
-                      href="#"
-                      className="text-[14px] leading-[32px] font-[400] tracking-[0px] text-[#CFCFCF] transition-colors hover:text-white"
-                    >
-                      {item}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Buyer Assistance */}
-            <div>
-              <h3 className="mb-[8px] text-[16px] leading-[16px] font-[600] tracking-[0px]">
-                Assistance to the buyer
-              </h3>
-
-              <ul className="space-y-[8px]">
-                {buyerLinks.map((item) => (
-                  <li key={item}>
-                    <Link
-                      href="#"
-                      className="text-[14px] leading-[32px] font-[400] tracking-[0px] text-[#CFCFCF] transition-colors hover:text-white"
-                    >
-                      {item}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
+          <div className="grid grid-cols-1 justify-center gap-[32px] text-center md:grid-cols-[1fr_1fr] md:text-left">
+            {footer.columns.map((column) => (
+              <div key={column.title}>
+                <Heading as="h3" variant="footer" className="mb-[8px]">
+                  {column.title}
+                </Heading>
+                <ul className="space-y-[8px]">
+                  {column.links.map((link) => (
+                    <li key={link.label}>
+                      <Link href={link.href}>
+                        <Paragraph as="span" variant="footerLink">
+                          {link.label}
+                        </Paragraph>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
         </div>
       </div>
     </footer>
   );
-};
-
-export default Footer;
+}

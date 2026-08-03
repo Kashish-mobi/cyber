@@ -6,7 +6,23 @@
   --font-inter: "Inter", sans-serif;
 
   --color-primary: #000000;
-  --color-secondary: #000000;
+  --color-secondary: #ffffff;
+  --color-muted: #909090;
+  --color-muted-alt: #8b8b8b;
+  --color-muted-banner: #787878;
+  --color-muted-footer: #cfcfcf;
+  --color-surface: #f5f5f5;
+  --color-surface-card: #f6f6f6;
+  --color-surface-soft: #fafafa;
+  --color-surface-gray: #ededed;
+  --color-surface-light: #f1f1f1;
+  --color-surface-popular: #f9f9f9;
+  --color-surface-popular-alt: #eaeaea;
+  --color-hero: #211c24;
+  --color-panel-dark: #333333;
+  --color-panel-darker: #2c2c2c;
+  --color-border-light: #eeeeee;
+  --color-hamburger: #080341;
 
   --breakpoint-sm: 640px;
   --breakpoint-md: 768px;
