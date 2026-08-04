@@ -94,7 +94,7 @@ export default function PopularCard({
 
       <Button
         href={slug}
-        variant={isDark ? "outline-light" : "outline-dark"}
+        variant={isDark ? "outline-light" : "dark"}
         text={buttonText}
         className={cn(
           "flex w-[191px] items-center justify-center self-center md:self-start",
