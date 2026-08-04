@@ -1,5 +1,3 @@
-import Header from "@/app/components/Header";
-import Footer from "@/app/components/Footer";
 import AppImage from "@/app/components/ui/Image";
 import Button from "@/app/components/ui/Button";
 import Heading from "@/app/components/ui/Heading";
@@ -13,7 +11,6 @@ type ComingSoonProps = {
 export default function ComingSoon({ title, description }: ComingSoonProps) {
   return (
     <div className="flex min-h-screen flex-col">
-      <Header />
 
       <main className="flex flex-1 items-center justify-center bg-white px-[16px] py-[48px]">
         <div className="flex w-full max-w-[560px] flex-col items-center text-center">
@@ -45,7 +42,6 @@ export default function ComingSoon({ title, description }: ComingSoonProps) {
         </div>
       </main>
 
-      <Footer />
     </div>
   );
 }
