@@ -11,7 +11,7 @@ export default function DiscountedSection() {
         {discounts.title}
       </Heading>
 
-      <div className="grid w-full grid-cols-1 gap-[16px] md:grid-cols-2 lg:grid-cols-4">
+      <div className="grid w-full gap-[16px] grid-cols-2 lg:grid-cols-4">
         {discounts.items.map((product) => (
           <ProductCard
             key={product.id}

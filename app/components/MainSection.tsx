@@ -2,6 +2,7 @@
 
 import { useRouter } from "nextjs-toploader/app";
 import homepage from "@/data/homepage.json";
+import { renderParts } from "@/lib/renderParts";
 import AppImage from "./ui/Image";
 import Button, { type ButtonVariant } from "./ui/Button";
 import Heading from "./ui/Heading";
@@ -13,10 +14,10 @@ export default function MainSection() {
   const router = useRouter();
 
   return (
-    <div className="flex items-center justify-center bg-hero">
+    <div className="flex items-center justify-center bg-hero overflow-hidden">
       <div className="container flex flex-col items-center justify-center md:flex-row md:gap-[40px] 2xl:gap-[120px]">
         <div className="flex flex-col items-center justify-center pt-[88px] md:items-start md:justify-start md:pt-0">
-          <Paragraph as="p" variant="eyebrow" className="mb-[16px] lg:mb-[28px]">
+          <Paragraph type="eyebrow" className="mb-[16px] text-muted lg:mb-[28px]">
             {hero.eyebrow}
           </Paragraph>
 
@@ -24,12 +25,13 @@ export default function MainSection() {
             as="h1"
             variant="display"
             className="mb-[16px] text-center md:mb-[24px] md:text-left"
-            parts={hero.title.parts}
-          />
+          >
+            {renderParts(hero.title.parts)}
+          </Heading>
 
           <Paragraph
-            variant="mutedLg"
-            className="mb-[32px] text-center md:text-left lg:mb-[27px]"
+            type="lead"
+            className="mb-[32px] text-center text-muted md:text-left lg:mb-[27px]"
           >
             {hero.description}
           </Paragraph>

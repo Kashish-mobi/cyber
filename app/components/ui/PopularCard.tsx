@@ -41,7 +41,7 @@ export default function PopularCard({
           width={360}
           height={327}
           className={cn(
-            "mb-[14px] h-[327px] w-[360px] scale-130 object-contain",
+            "mb-[14px] h-[327px] w-[360px] scale-120 object-contain",
             imageClassName
           )}
         />
@@ -56,7 +56,6 @@ export default function PopularCard({
           {title}
         </Heading>
         <Paragraph
-          variant="body"
           className={cn(
             "mb-[16px] text-start",
             isDark ? "text-secondary" : "text-muted"

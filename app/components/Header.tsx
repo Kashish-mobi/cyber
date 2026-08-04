@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import homepage from "@/data/homepage.json";
 import { CompanyLogo, Search, User } from "../icons";
@@ -9,8 +9,51 @@ import Paragraph from "./ui/Paragraph";
 
 const { header, ui } = homepage;
 
+function UserMenu() {
+  const [open, setOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    function handleClickOutside(e: MouseEvent) {
+      if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
+        setOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  return (
+    <div className="relative" ref={menuRef}>
+      <button
+        type="button"
+        aria-label="Account"
+        aria-expanded={open}
+        onClick={() => setOpen(!open)}
+        className="flex cursor-pointer items-center"
+      >
+        <User />
+      </button>
+
+      {open ? (
+        <div className="absolute top-[45px] right-0 z-50 w-[180px] rounded-[8px] border border-border-light bg-secondary p-[8px] shadow-lg">
+          {header.authLinks.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className="block rounded-[6px] px-4 py-3 text-[14px] font-[500] hover:bg-surface"
+              onClick={() => setOpen(false)}
+            >
+              {link.label}
+            </Link>
+          ))}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
 export default function Header() {
-  const [userOpen, setUserOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
   const actionIcon = (name: string) => {
@@ -20,8 +63,11 @@ export default function Header() {
 
   return (
     <header className="relative">
+      {/* Desktop (lg+) */}
       <div className="hidden h-[88px] items-center justify-center gap-[40px] px-[32px] py-[16px] lg:flex 2xl:gap-[56.53px] 2xl:px-[160px]">
-        <CompanyLogo />
+        <Link href="/">
+          <CompanyLogo />
+        </Link>
 
         <div className="flex items-center">
           <div className="flex w-full items-center gap-2 rounded-[8px] bg-surface p-[16px] lg:w-[372px] 2xl:h-[56px]">
@@ -34,10 +80,10 @@ export default function Header() {
           </div>
         </div>
 
-        <nav className="flex items-center gap-[20px] 2xl:gap-[51px]">
+        <nav className="flex items-center gap-[20px] 2xl:gap-[52px]">
           {header.navLinks.map((link) => (
             <Link key={link.href} href={link.href}>
-              <Paragraph as="span" variant="nav">
+              <Paragraph as="span" type="nav">
                 {link.label}
               </Paragraph>
             </Link>
@@ -45,16 +91,22 @@ export default function Header() {
         </nav>
 
         <div className="flex items-center gap-4 2xl:gap-[24px]">
-          {header.actionLinks.map((link) => (
-            <Link key={link.href} href={link.href} aria-label={link.label}>
-              {actionIcon(link.icon)}
-            </Link>
-          ))}
+          {header.actionLinks
+            .filter((link) => link.icon !== "user")
+            .map((link) => (
+              <Link key={link.href} href={link.href} aria-label={link.label}>
+                {actionIcon(link.icon)}
+              </Link>
+            ))}
+          <UserMenu />
         </div>
       </div>
 
+      {/* Tablet (md–lg) */}
       <div className="hidden h-[88px] items-center gap-[32px] px-[32px] md:flex lg:hidden">
-        <CompanyLogo />
+        <Link href="/">
+          <CompanyLogo />
+        </Link>
 
         <div className="flex-1">
           <div className="flex h-[56px] items-center gap-2 rounded-[8px] bg-surface px-[16px]">
@@ -75,43 +127,46 @@ export default function Header() {
           ))}
         </nav>
 
-        <div className="relative">
-          <button type="button" onClick={() => setUserOpen(!userOpen)} className="flex items-center">
-            <User />
-          </button>
-
-          {userOpen ? (
-            <div className="absolute top-[45px] right-0 z-50 w-[180px] rounded-[8px] border border-border-light bg-secondary p-[8px] shadow-lg">
-              {header.actionLinks
-                .filter((link) => link.icon !== "user")
-                .map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    className="flex items-center gap-3 rounded-[6px] px-4 py-3 hover:bg-surface"
-                    onClick={() => setUserOpen(false)}
-                  >
-                    {actionIcon(link.icon)}
-                    <span>{link.label}</span>
-                  </Link>
-                ))}
-            </div>
-          ) : null}
-        </div>
+        <UserMenu />
       </div>
 
+      {/* Mobile */}
       <div className="flex h-[88px] items-center justify-between px-[16px] md:hidden lg:px-[20px]">
-        <CompanyLogo />
+        <Link href="/">
+          <CompanyLogo />
+        </Link>
         <button
           type="button"
           aria-label={ui.openMenu}
           onClick={() => setMenuOpen(!menuOpen)}
           className="flex flex-col gap-[5px]"
         >
-          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-hamburger">
-            <path fillRule="evenodd" clipRule="evenodd" d="M32.5 13.75H7.5V11.25H32.5V13.75Z" fill="currentColor" />
-            <path fillRule="evenodd" clipRule="evenodd" d="M32.5 21.25H7.5V18.75H32.5V21.25Z" fill="currentColor" />
-            <path fillRule="evenodd" clipRule="evenodd" d="M32.5 28.75H7.5V26.25H32.5V28.75Z" fill="currentColor" />
+          <svg
+            width="40"
+            height="40"
+            viewBox="0 0 40 40"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            className="text-hamburger"
+          >
+            <path
+              fillRule="evenodd"
+              clipRule="evenodd"
+              d="M32.5 13.75H7.5V11.25H32.5V13.75Z"
+              fill="currentColor"
+            />
+            <path
+              fillRule="evenodd"
+              clipRule="evenodd"
+              d="M32.5 21.25H7.5V18.75H32.5V21.25Z"
+              fill="currentColor"
+            />
+            <path
+              fillRule="evenodd"
+              clipRule="evenodd"
+              d="M32.5 28.75H7.5V26.25H32.5V28.75Z"
+              fill="currentColor"
+            />
           </svg>
         </button>
       </div>
@@ -119,7 +174,9 @@ export default function Header() {
       <div
         onClick={() => setMenuOpen(false)}
         className={`fixed inset-0 z-40 bg-black/40 transition-all duration-500 ease-in-out md:hidden ${
-          menuOpen ? "visible opacity-100" : "pointer-events-none invisible opacity-0"
+          menuOpen
+            ? "visible opacity-100"
+            : "pointer-events-none invisible opacity-0"
         }`}
       />
 
@@ -164,13 +221,23 @@ export default function Header() {
         </nav>
 
         <div className="mt-[8px] flex flex-col px-[20px] pb-[20px]">
-          {header.actionLinks.map((link, index) => (
+          {header.actionLinks
+            .filter((link) => link.icon !== "user")
+            .map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="border-b border-border-light py-[16px] text-[16px] font-[500]"
+                onClick={() => setMenuOpen(false)}
+              >
+                {link.label}
+              </Link>
+            ))}
+          {header.authLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className={`py-[16px] text-[16px] font-[500] ${
-                index < header.actionLinks.length - 1 ? "border-b border-border-light" : ""
-              }`}
+              className="border-b border-border-light py-[16px] text-[16px] font-[500] last:border-b-0"
               onClick={() => setMenuOpen(false)}
             >
               {link.label}

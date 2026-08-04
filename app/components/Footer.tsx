@@ -15,7 +15,7 @@ export default function Footer() {
           <div className="flex flex-col">
             <CompanyLogoLight />
 
-            <Paragraph variant="footer" className="mt-[24px] max-w-[384px]">
+            <Paragraph type="footerleft" className="mt-[24px] max-w-[384px] text-muted-footer">
               {footer.description}
             </Paragraph>
 
@@ -41,7 +41,11 @@ export default function Footer() {
                   {column.links.map((link) => (
                     <li key={link.label}>
                       <Link href={link.href}>
-                        <Paragraph as="span" variant="footerLink">
+                        <Paragraph
+                          as="span"
+                          type="footer"
+                          className="text-muted-footer transition-colors hover:text-secondary"
+                        >
                           {link.label}
                         </Paragraph>
                       </Link>

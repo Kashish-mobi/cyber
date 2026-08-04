@@ -1,16 +1,18 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&display=swap");
-
 @import "tailwindcss";
 
 @theme {
-  --font-inter: "Inter", sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-inter: "Inter", ui-sans-serif, system-ui, sans-serif;
 
+  /* Text & brand colors */
   --color-primary: #000000;
   --color-secondary: #ffffff;
   --color-muted: #909090;
   --color-muted-alt: #8b8b8b;
   --color-muted-banner: #787878;
   --color-muted-footer: #cfcfcf;
+
+  /* Surfaces */
   --color-surface: #f5f5f5;
   --color-surface-card: #f6f6f6;
   --color-surface-soft: #fafafa;
@@ -18,6 +20,8 @@
   --color-surface-light: #f1f1f1;
   --color-surface-popular: #f9f9f9;
   --color-surface-popular-alt: #eaeaea;
+
+  /* Sections / panels */
   --color-hero: #211c24;
   --color-panel-dark: #333333;
   --color-panel-darker: #2c2c2c;
@@ -28,12 +32,20 @@
   --breakpoint-md: 768px;
   --breakpoint-lg: 1024px;
   --breakpoint-xl: 1200px;
+  --breakpoint-desktop: 1300px;
   --breakpoint-2xl: 1440px;
 }
 
+/* Inter on the whole site — inherited by every element */
+html {
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
 body {
-  font-family: var(--font-inter);
-}.container {
+  font-family: inherit;
+}
+
+.container {
   width: 100%;
   margin-inline: auto;
   padding-inline: 16px;
@@ -63,7 +75,7 @@ body {
   }
 }
 
-@media (min-width: 1440px) {
+@media (min-width: 1400px) {
   .container {
     width: calc(100% - 160px);
     margin-inline: 80px;

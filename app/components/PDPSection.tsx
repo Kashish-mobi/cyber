@@ -17,13 +17,13 @@ export default function PDPSection() {
     <div className="flex flex-col items-center justify-center">
       <div className="container py-[56px]">
         <div className="flex flex-col items-start justify-start gap-[24px] 2xl:gap-[32px]">
-          <div className="flex flex-wrap items-center gap-[32px] md:flex-nowrap">
+        <div className="flex w-full items-center gap-[32px] overflow-x-auto scrollbar-hide">
             {tabs.map((tab) => (
               <div key={tab.id} className="flex items-center justify-center">
                 <Link
                   href={`#${tab.id}`}
                   className={cn(
-                    "text-[18px] font-[500] leading-[32px] tracking-[0]",
+                    "whitespace-nowrap text-[18px] font-[500] leading-[32px] tracking-[-1.2px] md:tracking-[0] ",
                     activeTab === tab.id
                       ? "border-b-[2px] border-primary text-primary"
                       : "text-muted-alt"
@@ -39,7 +39,7 @@ export default function PDPSection() {
             ))}
           </div>
 
-          <div className="grid w-full grid-cols-1 gap-[16px] md:grid-cols-2 lg:grid-cols-4">
+          <div className="grid w-full grid-cols-2 gap-[15px] md:gap-[16px] md:grid-cols-2 lg:grid-cols-4">
             {products[activeTab].map((product) => (
               <ProductCard
                 key={product.id}

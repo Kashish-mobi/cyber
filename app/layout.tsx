@@ -3,8 +3,8 @@ import "./globals.css";
 import NextTopLoader from "nextjs-toploader";
 
 const inter = Inter({
-  variable: "--font-inter",
   subsets: ["latin"],
+  display: "swap",
 });
 
 export default function RootLayout({
@@ -13,9 +13,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`${inter.variable} antialiased`}>
-      <NextTopLoader color="#000000" height={3} />
+    <html lang="en" className={inter.className}>
+      <body className="antialiased">
+        <NextTopLoader color="#000000" height={3} />
         {children}
       </body>
     </html>

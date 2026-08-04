@@ -35,6 +35,16 @@
         "href": "/user",
         "icon": "user"
       }
+    ],
+    "authLinks": [
+      {
+        "label": "Log in",
+        "href": "/login"
+      },
+      {
+        "label": "Sign up",
+        "href": "/signup"
+      }
     ]
   },
   "hero": {
@@ -64,138 +74,135 @@
     }
   },
   "features": {
-    "items": [
-      {
-        "id": "playstation",
-        "layout": "playstation",
-        "title": {
-          "parts": [
-            {
-              "text": "Playstation 5"
-            }
-          ]
-        },
-        "description": "Incredibly powerful CPUs, GPUs, and an SSD with integrated I/O will redefine your PlayStation experience.",
-        "image": {
-          "src": "/website/PlayStation.png",
-          "alt": "PlayStation 5",
-          "width": 360,
-          "height": 343
-        },
-        "className": "bg-secondary"
+    "playstation": {
+      "title": {
+        "parts": [{ "text": "Playstation 5" }]
       },
-      {
-        "id": "airpods",
-        "layout": "split-left",
-        "title": {
-          "parts": [
-            {
-              "text": "Apple",
-              "br": true
-            },
-            {
-              "text": "AirPods",
-              "br": true
-            },
-            {
-              "text": "Max",
-              "className": "font-[500]"
-            }
-          ]
-        },
-        "description": {
-          "parts": [
-            {
-              "text": "Computational audio.",
-              "br": true
-            },
-            {
-              "text": "Listen, it's powerful"
-            }
-          ]
-        },
-        "image": {
-          "src": "/website/headphone.png",
-          "alt": "Apple AirPods Max",
-          "fill": true
-        },
-        "className": "bg-surface-light"
+      "mobileTitle": {
+        "parts": [
+          { "text": "Playstation " },
+          { "text": "5", "className": "font-[700]" }
+        ]
       },
-      {
-        "id": "vision-pro",
-        "layout": "split-right",
-        "title": {
-          "parts": [
-            {
-              "text": "Apple",
-              "br": true
-            },
-            {
-              "text": "Vision "
-            },
-            {
-              "text": "Pro",
-              "className": "font-medium"
-            }
-          ]
-        },
-        "description": {
-          "parts": [
-            {
-              "text": "An immersive way to",
-              "br": true
-            },
-            {
-              "text": "experience",
-              "br": true
-            },
-            {
-              "text": "entertainment"
-            }
-          ]
-        },
-        "image": {
-          "src": "/website/game.png",
-          "alt": "Apple Vision Pro",
-          "width": 136,
-          "height": 190
-        },
-        "className": "bg-panel-dark",
-        "theme": "dark"
+      "description": "Incredibly powerful CPUs, GPUs, and an SSD with integrated I/O will redefine your PlayStation experience.",
+      "image": {
+        "src": "/website/PlayStation.png",
+        "alt": "PlayStation 5",
+        "width": 360,
+        "height": 343
       },
-      {
-        "id": "macbook",
-        "layout": "macbook",
-        "title": {
-          "parts": [
-            {
-              "text": "Macbook "
-            },
-            {
-              "text": "Air",
-              "className": "font-[500]"
-            }
-          ]
-        },
-        "description": "The new 15‑inch MacBook Air makes room for more of what you love with a spacious Liquid Retina display.",
-        "image": {
-          "src": "/website/macbook.png",
-          "alt": "Macbook Air",
-          "width": 292,
-          "height": 502
-        },
-        "cta": {
-          "text": "Shop Now",
-          "href": "/products",
-          "variant": "outline-dark"
-        },
-        "className": "bg-surface-gray"
-      }
-    ]
+      "mobileImage": {
+        "src": "/website/feature-mobile/playstation.png",
+        "alt": "PlayStation 5",
+        "width": 200,
+        "height": 200,
+        "scale": 1
+      },
+      "className": "bg-secondary"
+    },
+    "airpods": {
+      "title": {
+        "parts": [
+          { "text": "Apple", "br": true },
+          { "text": "AirPods", "br": true },
+          { "text": "Max", "className": "font-[500]" }
+        ]
+      },
+      "mobileTitle": {
+        "parts": [
+          { "text": "Apple AirPods " },
+          { "text": "Max", "className": "font-[700]" }
+        ]
+      },
+      "description": "Computational audio.\nListen, it's powerful",
+      "descriptionClass":"tracking-[0.1px]",
+      "image": {
+        "src": "/website/headphone.png",
+        "alt": "Apple AirPods Max",
+        "width": 360,
+        "height": 327,
+        "fill": true
+      },
+      "mobileImage": {
+        "src": "/website/feature-mobile/headphone.png",
+        "alt": "Apple AirPods Max",
+        "width": 192,
+        "height": 200,
+        "scale": 1
+      },
+      "className": "bg-surface-light",
+      "theme": "light"
+    },
+    "visionPro": {
+      "title": {
+        "parts": [
+          { "text": "Apple", "br": true },
+          { "text": "Vision " },
+          { "text": "Pro", "className": "font-medium" }
+        ]
+      },
+      "mobileTitle": {
+        "parts": [
+          { "text": "Apple Vision " },
+          { "text": "Pro", "className": "font-[700]" }
+        ]
+      },
+      "description": "An immersive way to\nexperience\nentertainment",
+      "image": {
+        "src": "/website/game.png",
+        "alt": "Apple Vision Pro",
+        "width": 136,
+        "height": 190,
+        "fill": false
+      },
+      "mobileImage": {
+        "src": "/website/feature-mobile/play.png",
+        "alt": "Apple Vision Pro",
+        "width": 326,
+        "height": 200,
+        "scale": 1
+      },
+      "className": "bg-panel-dark",
+      "theme": "dark"
+    },
+    "macbook": {
+      "title": {
+        "parts": [
+          { "text": "Macbook " },
+          { "text": "Air", "className": "font-[500]" }
+        ]
+      },
+      "mobileTitle": {
+        "parts": [
+          { "text": "Macbook", "className": "font-[700]" },
+          { "text": " Air" }
+        ]
+      },
+      "description": "The new 15‑inch MacBook Air makes room for more of what you love with a spacious Liquid Retina display.",
+      "descriptionClass":"mt-[16px] ",
+      "image": {
+        "src": "/website/macbook.png",
+        "alt": "Macbook Air",
+        "width": 292,
+        "height": 502
+      },
+      "mobileImage": {
+        "src": "/website/feature-mobile/mac.png",
+        "alt": "Macbook Air",
+        "width": 330,
+        "height": 200,
+        "scale": 1
+      },
+      "cta": {
+        "text": "Shop Now",
+        "href": "/products",
+        "variant": "outline-dark"
+      },
+      "className": "bg-surface-gray"
+    }
   },
   "categories": {
     "title": "Browse By Category",
-    "visibleCount": 6,
     "items": [
       {
         "name": "Phones",
@@ -425,27 +432,27 @@
         "links": [
           {
             "label": "Bonus program",
-            "href": "#"
+            "href": "/bonus-program"
           },
           {
             "label": "Gift cards",
-            "href": "#"
+            "href": "/gift-cards"
           },
           {
             "label": "Credit and payment",
-            "href": "#"
+            "href": "/credit-and-payment"
           },
           {
             "label": "Service contracts",
-            "href": "#"
+            "href": "/service-contracts"
           },
           {
             "label": "Non-cash account",
-            "href": "#"
+            "href": "/non-cash-account"
           },
           {
             "label": "Payment",
-            "href": "#"
+            "href": "/payment"
           }
         ]
       },
@@ -454,27 +461,27 @@
         "links": [
           {
             "label": "Find an order",
-            "href": "#"
+            "href": "/find-an-order"
           },
           {
             "label": "Terms of delivery",
-            "href": "#"
+            "href": "/terms-of-delivery"
           },
           {
             "label": "Exchange and return of goods",
-            "href": "#"
+            "href": "/exchange-and-return"
           },
           {
             "label": "Guarantee",
-            "href": "#"
+            "href": "/guarantee"
           },
           {
             "label": "Frequently asked questions",
-            "href": "#"
+            "href": "/faq"
           },
           {
             "label": "Terms of use of the site",
-            "href": "#"
+            "href": "/terms-of-use"
           }
         ]
       }

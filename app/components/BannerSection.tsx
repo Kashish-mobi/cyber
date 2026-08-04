@@ -3,6 +3,7 @@
 import { useRouter } from "nextjs-toploader/app";
 import homepage from "@/data/homepage.json";
 import { cn } from "@/lib/cn";
+import { renderParts } from "@/lib/renderParts";
 import AppImage from "./ui/Image";
 import Button, { type ButtonVariant } from "./ui/Button";
 import Heading from "./ui/Heading";
@@ -22,9 +23,11 @@ export default function BannerSection() {
         className="object-cover"
       />
 
-      <div className="absolute inset-0 flex flex-col items-center justify-center text-center 2xl:mt-[66px] 2xl:pl-[45px]">
-        <Heading as="h4" variant="banner" parts={banner.title.parts} />
-        <Paragraph variant="banner" className="mb-[45px]">
+      <div className="absolute inset-0 flex flex-col items-center justify-center text-center 2xl:mt-[70px] 2xl:pl-[45px]">
+        <Heading as="h4" variant="banner">
+          {renderParts(banner.title.parts)}
+        </Heading>
+        <Paragraph type="banner" className="mb-[40px] text-muted-banner">
           {banner.description}
         </Paragraph>
         <Button
