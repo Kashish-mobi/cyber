@@ -35,7 +35,7 @@ export default function ComingSoon({ title, description }: ComingSoonProps) {
 
           <Button
             href="/"
-            variant="outline-dark"
+            variant="dark"
             text="Back to Home"
             className="mt-[32px]"
           />

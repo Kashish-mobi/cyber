@@ -7,7 +7,7 @@ import { cn } from "@/lib/cn";
 const buttonVariants = {
   "outline-light":
     "border border-secondary text-secondary text-[16px] font-[500] leading-[1em] tracking-[0.2px] px-[24px] py-[12px] 2xl:py-[16px] rounded-[8px] h-[56px] min-w-[191px] hover:bg-secondary hover:text-primary transition-all duration-300",
-  "outline-dark":
+  dark:
     "border border-primary text-primary text-[16px] font-[500] leading-[1em] tracking-[0.2px] px-[24px] py-[16px] rounded-[8px] h-[56px] min-w-[191px] hover:bg-primary hover:text-secondary transition-all duration-300",
   solid:
     "bg-primary text-secondary text-[14px] font-[500] leading-[24px] h-[48px] w-full rounded-[8px] 2xl:w-[188px] hover:opacity-90 transition-all duration-300",
