@@ -45,6 +45,11 @@ body {
   font-family: inherit;
 }
 
+/* Hide nextjs-toploader / nprogress corner spinner — keep top bar only */
+#nprogress .spinner {
+  display: none !important;
+}
+
 /* Popular card image: scale from JSON (mobile + md) */
 .popular-card-image {
   transform: scale(var(--img-sx, 1), var(--img-sy, 1));
