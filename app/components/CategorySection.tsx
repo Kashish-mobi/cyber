@@ -86,7 +86,7 @@ export default function CategorySection() {
 
         <div
           className={cn(
-            "mt-[48px] md:mt-[32px] grid gap-[16px]",
+            "mt-[48px] md:mt-[32px] grid gap-[16px] md:gap-[32px]",
             "grid-cols-2",
             "md:grid-cols-4",
             "desktop:grid-cols-6"

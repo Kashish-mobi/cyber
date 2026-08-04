@@ -5,14 +5,14 @@ const headingStyles = {
   display:
     "text-secondary text-[72px] leading-[72px] lg:text-[96px] font-[100] md:leading-[0.7em] tracking-[-1.3px]",
   banner:
-    "text-secondary text-[32px] md:text-[48px] lg:text-[72px] font-[100] leading-[72px] tracking-[-1px]",
+    "text-secondary text-[48px] lg:text-[72px] font-[100] leading-[72px] tracking-[-1px]",
   section: "text-primary text-[24px] font-[500] leading-[32px] tracking-[0.2px]",
   feature: "text-primary text-[49px] font-[500] leading-[40px]",
   featureSm: "text-[29px] font-[300] leading-[40px]",
   featureLg:
     "text-primary text-[32px] md:text-[48px] lg:text-[64px] font-[100] leading-[56px] tracking-[0px]",
   popular:
-    "text-[33px] font-[300] leading-[48px] tracking-[0] text-center mb-[16px]",
+    "text-[49px] md:text-[33px] font-[300] leading-[48px] tracking-[0] text-center md:mb-[16px] mb-[17px]",
   featureMobile:
     "text-[32px] font-[300] leading-[40px] tracking-[1.5px] text-center",
   card: "text-[16px] font-[500] leading-[24px] tracking-[0] text-primary text-center",

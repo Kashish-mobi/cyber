@@ -332,7 +332,11 @@
         "buttonText": "Shop Now",
         "slug": "/products",
         "cardClassName": "bg-secondary",
-        "theme": "light"
+        "theme": "light",
+        "imageScaleX": 1.3,
+        "imageScaleY": 1.3,
+        "imageScaleXMd": 1.1,
+        "imageScaleYMd": 1.1
       },
       {
         "id": "product-2",
@@ -342,7 +346,11 @@
         "buttonText": "Shop Now",
         "slug": "/products",
         "cardClassName": "bg-surface-popular",
-        "theme": "light"
+        "theme": "light",
+        "imageScaleX": 1.3,
+        "imageScaleY": 1.3,
+        "imageScaleXMd": 1.1,
+        "imageScaleYMd": 1.1
       },
       {
         "id": "product-3",
@@ -352,7 +360,11 @@
         "buttonText": "Shop Now",
         "slug": "/products",
         "cardClassName": "bg-surface-popular-alt",
-        "theme": "light"
+        "theme": "light",
+        "imageScaleX": 1.45,
+        "imageScaleY": 1.45,
+        "imageScaleXMd": 1.15,
+        "imageScaleYMd": 1.15
       },
       {
         "id": "product-4",
@@ -362,7 +374,11 @@
         "buttonText": "Shop Now",
         "slug": "/products",
         "cardClassName": "bg-panel-darker",
-        "theme": "dark"
+        "theme": "dark",
+        "imageScaleX": 1.35,
+        "imageScaleY": 1.35,
+        "imageScaleXMd": 1.1,
+        "imageScaleYMd": 1.1
       }
     ]
   },
@@ -421,7 +437,9 @@
     },
     "image": {
       "src": "/website/banner.png",
-      "alt": "Big Summer Sale"
+      "alt": "Big Summer Sale",
+      "src-mobile": "/website/banner-mob.png",
+      "alt-mobile": "Big Summer Sale"
     }
   },
   "footer": {

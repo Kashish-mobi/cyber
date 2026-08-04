@@ -1,11 +1,28 @@
 "use client";
 
 import { Wishlist } from "../../icons";
-import { cn } from "@/lib/cn";
 import AppImage from "./Image";
 import Button from "./Button";
 import Heading from "./Heading";
 import Paragraph from "./Paragraph";
+
+/**
+ * Single source of truth for product card UI (PDP + Discount).
+ * Do not override these from parent sections.
+ */
+const cardStyles = {
+  root: "relative flex h-full w-full flex-col items-center rounded-[8px] bg-surface-card px-[12px] pt-[67px] pb-[21px] md:px-[16px] 2xl:pt-[70px] 2xl:pb-[24px]",
+  wishlist:
+    "absolute top-[28px] right-[14px] z-10 flex cursor-pointer items-center justify-end md:top-[22px] md:right-[16px]",
+  imageWrap:
+    "flex h-[104px] w-[104px] shrink-0 items-center justify-center md:h-[160px] md:w-[160px]",
+  image: "h-full w-full object-contain",
+  titleWrap:
+    "mt-[8px] flex min-h-[48px] w-full flex-col items-center justify-start md:mt-[16px]",
+  title: "line-clamp-2 w-full",
+  priceWrap: "mt-[16px] flex items-center justify-center",
+  button: "mt-[16px] w-full md:mt-[24px] 2xl:w-[188px]",
+} as const;
 
 export type ProductCardProps = {
   id: string;
@@ -15,8 +32,6 @@ export type ProductCardProps = {
   image: string;
   buttonText: string;
   currencySymbol?: string;
-  className?: string;
-  imageClassName?: string;
   onWishlist?: (id: string) => void;
 };
 
@@ -28,20 +43,16 @@ export default function ProductCard({
   image,
   buttonText,
   currencySymbol = "$",
-  className,
-  imageClassName,
   onWishlist,
 }: ProductCardProps) {
+  // One title block like PDP — keeps card height consistent
+  const displayTitle = title2 ? `${title} ${title2}` : title;
+
   return (
-    <div
-      className={cn(
-        "relative flex flex-col items-center justify-center rounded-[8px] bg-surface-card md:px-[16px] px-[12px] pb-[24px] pt-[68px] 2xl:pt-[70px]",
-        className
-      )}
-    >
+    <div className={cardStyles.root}>
       <button
         type="button"
-        className="absolute md:top-[22px] top-[28px] md:right-[16px] right-[14px] z-10 flex cursor-pointer items-center justify-end"
+        className={cardStyles.wishlist}
         onClick={() => {
           if (onWishlist) onWishlist(id);
           else console.log(`wishlist ${id}`);
@@ -50,35 +61,30 @@ export default function ProductCard({
         <Wishlist />
       </button>
 
-      <div className="flex items-center justify-center">
+      <div className={cardStyles.imageWrap}>
         <AppImage
           src={image}
-          alt={title}
+          alt={displayTitle}
           width={160}
           height={160}
-          className={cn("md:h-[160px] md:w-[160px] h-[104px] w-[104px] object-contain", imageClassName)}
+          className={cardStyles.image}
         />
       </div>
 
-      <div className="md:mt-[16px] mt-[8px] flex flex-col items-center justify-center">
-        <Heading as="h3" variant="card" className="line-clamp-2 md:line-clamp-none">
-          {title}
+      <div className={cardStyles.titleWrap}>
+        <Heading as="h3" variant="card" className={cardStyles.title}>
+          {displayTitle}
         </Heading>
-        {title2 ? (
-          <Heading as="h4" variant="card">
-            {title2}
-          </Heading>
-        ) : null}
       </div>
 
-      <div className="mt-[16px] flex items-center justify-center">
+      <div className={cardStyles.priceWrap}>
         <Paragraph type="price" className="text-center text-primary">
           {currencySymbol}
           {price}
         </Paragraph>
       </div>
 
-      <Button variant="solid" text={buttonText} className="md:mt-[24px] mt-[16px]" />
+      <Button variant="solid" text={buttonText} className={cardStyles.button} />
     </div>
   );
 }

@@ -23,7 +23,6 @@ export default function PopularSection() {
     setActiveIndex(index);
   };
 
-  // Auto slide
   useEffect(() => {
     const interval = setInterval(() => {
       setActiveIndex((current) => {
@@ -43,7 +42,6 @@ export default function PopularSection() {
     return () => clearInterval(interval);
   }, [totalSlides]);
 
-  // Update dot when user swipes
   const handleScroll = () => {
     if (!carouselRef.current) return;
 
@@ -54,44 +52,43 @@ export default function PopularSection() {
     setActiveIndex(index);
   };
 
+  const dots = (
+    <div className="flex items-center justify-center gap-[8px]">
+      {popular.items.map((product, index) => (
+        <button
+          key={product.id}
+          type="button"
+          aria-label={`Go to slide ${index + 1}`}
+          onClick={() => goToSlide(index)}
+          className={`h-[8px] w-[8px] rounded-full transition-all duration-300 ${
+            activeIndex === index ? "scale-125 bg-primary" : "bg-surface-gray"
+          }`}
+        />
+      ))}
+    </div>
+  );
+
   return (
     <div className="w-full">
-      {/* Mobile Carousel */}
-      <div className="w-full overflow-hidden md:hidden">
+      {/* Mobile carousel — height follows content, max 723px */}
+      <div className="max-h-[723px] w-full overflow-hidden md:hidden">
         <div
           // ref={carouselRef}
           onScroll={handleScroll}
-          className="flex w-full snap-x snap-mandatory overflow-x-auto scrollbar-hide"
+          className="flex h-auto max-h-[723px] w-full snap-x snap-mandatory overflow-x-auto overflow-y-hidden scrollbar-hide"
         >
           {popular.items.map((product) => (
             <div
               key={product.id}
-              className="w-full min-w-full shrink-0 snap-center overflow-hidden"
+              className="h-auto w-full min-w-full shrink-0 snap-center"
             >
-              <PopularCard {...product} />
+              <PopularCard {...product} dots={dots} />
             </div>
-          ))}
-        </div>
-
-        {/* Dots */}
-        <div className="mt-[24px] flex items-center justify-center gap-[8px]">
-          {popular.items.map((product, index) => (
-            <button
-              key={product.id}
-              type="button"
-              aria-label={`Go to slide ${index + 1}`}
-              onClick={() => goToSlide(index)}
-              className={`h-[8px] w-[8px] rounded-full transition-all duration-300 ${
-                activeIndex === index
-                  ? "scale-125 bg-black"
-                  : "bg-gray-300"
-              }`}
-            />
           ))}
         </div>
       </div>
 
-      {/* Desktop */}
+      {/* Desktop grid */}
       <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-4">
         {popular.items.map((product) => (
           <PopularCard key={product.id} {...product} />

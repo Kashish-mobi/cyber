@@ -45,6 +45,17 @@ body {
   font-family: inherit;
 }
 
+/* Popular card image: scale from JSON (mobile + md) */
+.popular-card-image {
+  transform: scale(var(--img-sx, 1), var(--img-sy, 1));
+}
+
+@media (min-width: 768px) {
+  .popular-card-image {
+    transform: scale(var(--img-sx-md, var(--img-sx, 1)), var(--img-sy-md, var(--img-sy, 1)));
+  }
+}
+
 .container {
   width: 100%;
   margin-inline: auto;

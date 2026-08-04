@@ -10,16 +10,16 @@ const { footer } = homepage;
 export default function Footer() {
   return (
     <footer className="flex items-center justify-center bg-primary text-secondary">
-      <div className="container px-6 py-[72px] lg:px-0 2xl:pt-[104px] 2xl:pb-[144px]">
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-[384px_1fr] md:gap-[113px]">
-          <div className="flex flex-col">
+      <div className="container px-6 md:py-[72px] pb-[46px] pt-[48px] lg:px-0 2xl:pt-[104px] 2xl:pb-[144px]">
+        <div className="grid grid-cols-1 md:gap-12 gap-8 md:grid-cols-[384px_1fr] md:gap-[113px]">
+          <div className="flex flex-col items-center md:items-start">
             <CompanyLogoLight />
 
-            <Paragraph type="footerleft" className="mt-[24px] max-w-[384px] text-muted-footer">
+            <Paragraph type="footerleft" className="md:mt-[24px] mt-[15px] max-w-[384px] text-muted-footer">
               {footer.description}
             </Paragraph>
 
-            <div className="mt-auto flex items-center gap-[36.33px] pt-16 2xl:pt-[184px]">
+            <div className="mt-auto flex items-center gap-[36.33px] pt-16 2xl:pt-[184px] hidden md:flex">
               {footer.social.map((item) => {
                 const Icon = getIcon(item.icon as IconName);
                 return (
@@ -54,7 +54,20 @@ export default function Footer() {
                 </ul>
               </div>
             ))}
+            <div className="mt-auto flex items-center justify-center gap-[26.33px]  md:hidden 2xl:pt-[184px]">
+              {footer.social.map((item) => {
+                const Icon = getIcon(item.icon as IconName);
+                return (
+                  <Link key={item.label} href={item.href} aria-label={item.label}>
+                    <span className="inline-flex h-[24px] w-[24px] items-center justify-center [&_svg]:h-full [&_svg]:w-full">
+                      {Icon ? <Icon /> : null}
+                    </span>
+                  </Link>
+                );
+              })}
+            </div>
           </div>
+         
         </div>
       </div>
     </footer>
