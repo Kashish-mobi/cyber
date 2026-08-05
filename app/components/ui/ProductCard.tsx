@@ -5,20 +5,21 @@ import AppImage from "./Image";
 import Button from "./Button";
 import Heading from "./Heading";
 import Paragraph from "./Paragraph";
+import { useState } from "react";
 
 /**
  * Single source of truth for product card UI (PDP + Discount).
  * Do not override these from parent sections.
  */
 const cardStyles = {
-  root: "relative flex h-full w-full flex-col items-center rounded-[8px] bg-surface-card px-[12px] pt-[67px] pb-[21px] md:px-[16px] 2xl:pt-[70px] 2xl:pb-[24px]",
+  root: "relative flex h-full w-full flex-col items-center rounded-[8px] bg-surface-card px-[12px] pt-[63px] pb-[24px] md:px-[16px] 2xl:pt-[70px] 2xl:pb-[24px]",
   wishlist:
-    "absolute top-[28px] right-[14px] z-10 flex cursor-pointer items-center justify-end md:top-[22px] md:right-[16px]",
+    "absolute top-[23px] right-[14px] z-10 flex cursor-pointer items-center justify-end md:top-[22px] md:right-[16px]",
   imageWrap:
     "flex h-[104px] w-[104px] shrink-0 items-center justify-center md:h-[160px] md:w-[160px]",
   image: "h-full w-full object-contain",
   titleWrap:
-    "mt-[8px] flex min-h-[48px] w-full flex-col items-center justify-start md:mt-[16px]",
+    "mt-[9px] flex min-h-[48px] w-full flex-col items-center justify-start md:mt-[16px]",
   title: "line-clamp-2 w-full",
   priceWrap: "mt-[16px] flex items-center justify-center",
   button: "mt-[16px] w-full md:mt-[24px] 2xl:w-[188px]",
@@ -47,18 +48,22 @@ export default function ProductCard({
 }: ProductCardProps) {
   // One title block like PDP — keeps card height consistent
   const displayTitle = title2 ? `${title} ${title2}` : title;
+  const [isWishlist, setIsWishlist] = useState(false);
+
+  const handleWishlist = () => {
+    setIsWishlist(!isWishlist);
+  };
 
   return (
     <div className={cardStyles.root}>
       <button
         type="button"
-        className={cardStyles.wishlist}
+        className={cardStyles.wishlist + " cursor-pointer"}
         onClick={() => {
-          if (onWishlist) onWishlist(id);
-          else console.log(`wishlist ${id}`);
+          handleWishlist();
         }}
       >
-        <Wishlist />
+        <Wishlist isWishlist={isWishlist} />
       </button>
 
       <div className={cardStyles.imageWrap}>

@@ -63,7 +63,7 @@
     "description": "Created to change everything for the better. For everyone",
     "cta": {
       "text": "Shop Now",
-      "href": "/products?category=iphone",
+      "href": "/products",
       "variant": "outline-light"
     },
     "image": {

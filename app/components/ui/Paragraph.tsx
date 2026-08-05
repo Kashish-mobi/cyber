@@ -11,6 +11,8 @@ const paragraphStyles = {
   footerleft:"md:text-[14px] text-[13px] font-[500] md:leading-[1.71em] leading-[24px] text-center md:text-left",
   nav: "text-[16px] font-[500] leading-[1em] tracking-[0px]",
   price: "text-[24px] font-[600] leading-[24px]",
+  filterOptions: "text-[15px] font-[500] leading-[24px] tracking-[0px]",
+  filterCount: "text-[12px] font-[400] leading-[24px] tracking-[0px]",
 } as const;
 
 export type ParagraphType = keyof typeof paragraphStyles;

@@ -12,6 +12,8 @@ const buttonVariants = {
   solid:
     "bg-primary text-secondary text-[14px] font-[500] leading-[24px] h-[48px] w-full rounded-[8px] 2xl:w-[188px] hover:opacity-90 transition-all duration-300",
   ghost: "bg-transparent text-primary",
+  page:"bg-surface-card text-primary h-[32px] w-[32px] rounded-[5px] lg:rounded-[8px] hover:bg-primary hover:text-secondary transition-all duration-300", 
+  "active-page":"bg-primary text-secondary border border-primary h-[32px] w-[32px] rounded-[5px] lg:rounded-[8px] hover:bg-primary hover:text-secondary transition-all duration-300",
 } as const;
 
 export type ButtonVariant = keyof typeof buttonVariants;

@@ -164,24 +164,24 @@ export const Headphones = () => {
 </svg>
 
       )}
-export const LeftArrow = () => {
+export const LeftArrow = ({ width = "32", height = "32" }) => {
   return(
-<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg width={width} height={height} viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M21.3333 27.6667C21.0678 27.6679 20.8131 27.5622 20.6266 27.3733L9.95993 16.7067C9.57 16.3162 9.57 15.6838 9.95993 15.2933L20.6266 4.62667C21.0206 4.25952 21.6346 4.27035 22.0154 4.65117C22.3962 5.03199 22.4071 5.64599 22.0399 6.04L12.0799 16L22.0399 25.96C22.4299 26.3504 22.4299 26.9829 22.0399 27.3733C21.8534 27.5622 21.5987 27.6679 21.3333 27.6667Z" fill="black"/>
 </svg>
 
   )
 }
-export const RightArrow = () => {
+export const RightArrow = ({ width = "32", height = "32" }) => {
   return(
-    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <svg width={width} height={height} viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M10.6667 4.33333C10.9322 4.33208 11.1869 4.43782 11.3734 4.62667L22.0401 15.2933C22.43 15.6838 22.43 16.3162 22.0401 16.7067L11.3734 27.3733C10.9794 27.7405 10.3654 27.7296 9.98457 27.3488C9.60375 26.968 9.59292 26.354 9.96007 25.96L19.9201 16L9.96007 6.04C9.57013 5.64958 9.57013 5.01709 9.96007 4.62667C10.1466 4.43782 10.4013 4.33208 10.6667 4.33333Z" fill="black"/>
 </svg>
   )}
-  export const Wishlist = () => {
+  export const Wishlist = ({ isWishlist = false  }) => {
     return(
 <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M5.93415 18.5443L15.3152 27.3569C15.6397 27.6616 15.8019 27.814 15.9999 27.814C16.1979 27.814 16.3602 27.6616 16.6846 27.3569L26.0657 18.5443C28.6739 16.0942 28.9907 12.0622 26.797 9.2348L26.3845 8.70316C23.7603 5.32081 18.4928 5.88806 16.6488 9.75157C16.3883 10.2973 15.6115 10.2973 15.351 9.75157C13.5071 5.88806 8.23955 5.32081 5.61531 8.70316L5.20284 9.2348C3.00918 12.0622 3.32592 16.0942 5.93415 18.5443Z" stroke="#919191" strokeOpacity="0.77" strokeWidth="1.4"/>
+<path d="M5.93415 18.5443L15.3152 27.3569C15.6397 27.6616 15.8019 27.814 15.9999 27.814C16.1979 27.814 16.3602 27.6616 16.6846 27.3569L26.0657 18.5443C28.6739 16.0942 28.9907 12.0622 26.797 9.2348L26.3845 8.70316C23.7603 5.32081 18.4928 5.88806 16.6488 9.75157C16.3883 10.2973 15.6115 10.2973 15.351 9.75157C13.5071 5.88806 8.23955 5.32081 5.61531 8.70316L5.20284 9.2348C3.00918 12.0622 3.32592 16.0942 5.93415 18.5443Z" stroke={isWishlist ? "#FF5722" : "#919191"} fill={isWishlist ? "#FF5722" : "none"} strokeOpacity="0.77" strokeWidth="1.4"/>
 </svg>
 
 
@@ -232,3 +232,47 @@ export const RightArrow = () => {
 
     )
   }
+export const BreadCrumbs = () => {
+  return(
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M9 6L15 12L9 18" stroke="#A4A4A4"/>
+</svg>
+
+
+  )
+}
+export const DownArrow = () => {
+  return(
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 8.295L6 14.295L7.41 15.705L12 11.125L16.59 15.705L18 14.295L12 8.295Z" fill="black"/>
+</svg>
+
+
+  )
+}
+export const UpArrow = () => {
+  return(
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M16.59 8.29498L12 12.875L7.41 8.29498L6 9.70498L12 15.705L18 9.70498L16.59 8.29498Z" fill="black"/>
+</svg>
+
+
+  )
+}
+export const Dot = () => {
+  return(
+    <svg width="24" height="6" viewBox="0 0 24 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle cx="1.5" cy="1.5" r="1.5" fill="#737373"/>
+<circle cx="8.5" cy="1.5" r="1.5" fill="#737373"/>
+<circle cx="15.5" cy="1.5" r="1.5" fill="#737373"/>
+<circle cx="22.5" cy="1.5" r="1.5" fill="#737373"/>
+</svg>
+
+  )}
+
+export const FilterIcon = () => {  
+  return(
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M20 19H14M14 19C14 17.8954 13.1046 17 12 17C10.8954 17 10 17.8954 10 19M14 19C14 20.1046 13.1046 21 12 21C10.8954 21 10 20.1046 10 19M10 19H4M20 12L8 12M8 12C8 10.8954 7.1046 10 6 10C4.8954 10 4 10.8954 4 12C4 13.1046 4.8954 14 6 14C7.1046 14 8 13.1046 8 12ZM16 5L4 5M16 5C16 6.1046 16.8954 7 18 7C19.1046 7 20 6.1046 20 5C20 3.8954 19.1046 3 18 3C16.8954 3 16 3.8954 16 5Z" stroke="black" strokeLinecap="round"/>
+</svg>
+  )}

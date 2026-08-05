@@ -6,6 +6,7 @@ import homepage from "@/data/homepage.json";
 import { CompanyLogo, Search, User } from "../icons";
 import { getIcon, type IconName } from "@/lib/icons";
 import Paragraph from "./ui/Paragraph";
+import SearchBox from "./ui/SearchBox";
 
 const { header, ui } = homepage;
 
@@ -64,20 +65,13 @@ export default function Header() {
   return (
     <header className="relative">
       {/* Desktop (lg+) */}
-      <div className="hidden h-[88px] items-center justify-center gap-[40px] px-[32px] py-[16px] lg:flex 2xl:gap-[56.53px] 2xl:px-[160px]">
+      <div className="hidden h-[88px] items-center justify-center gap-[40px] px-[32px] py-[16px] lg:flex 2xl:gap-[56.53px] 2xl:px-[160px] border-b border-[1px] border-border-light">
         <Link href="/">
           <CompanyLogo />
         </Link>
 
         <div className="flex items-center">
-          <div className="flex w-full items-center gap-2 rounded-[8px] bg-surface p-[16px] lg:w-[372px] 2xl:h-[56px]">
-            <Search />
-            <input
-              type="text"
-              placeholder={header.searchPlaceholder}
-              className="w-full bg-transparent tracking-[-0.44px] outline-none"
-            />
-          </div>
+          <SearchBox placeholder={header.searchPlaceholder} className="w-full" inputClassName="w-full bg-transparent tracking-[-0.44px] outline-none" />
         </div>
 
         <nav className="flex items-center gap-[20px] 2xl:gap-[52px]">
@@ -131,7 +125,7 @@ export default function Header() {
       </div>
 
       {/* Mobile */}
-      <div className="flex h-[88px] items-center justify-between px-[16px] md:hidden lg:px-[20px]">
+      <div className="flex h-[88px] items-center justify-between px-[16px] md:hidden lg:px-[20px] border-b border-[1px] border-border-light">
         <Link href="/">
           <CompanyLogo />
         </Link>
