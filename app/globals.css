@@ -31,6 +31,7 @@
   --color-border-light: #eeeeee;
   --color-hamburger: #080341;
 
+  --breakpoint-xs: 390px;
   --breakpoint-sm: 640px;
   --breakpoint-md: 768px;
   --breakpoint-lg: 1024px;

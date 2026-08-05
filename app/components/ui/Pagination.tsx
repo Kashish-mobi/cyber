@@ -24,7 +24,7 @@ const Pagination = ({ totalPages, currentPage, onPageChange }: { totalPages: num
 </div>
 
 {pages.slice(-1).map((page: number) => (
-  <Button variant={activePage === page ? "active-page" : "page"} onClick={() => onPageChange(page)} disabled={currentPage === page}>{page}</Button>
+  <Button variant={activePage === page ? "active-page" : "page"} onClick={() => onPageChange(page)} disabled={currentPage === page} key={page}>{page}</Button>
 ))}
 </div>
 
