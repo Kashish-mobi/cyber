@@ -41,7 +41,7 @@ const DropDown = ({
         <div
           className="
             absolute right-0 top-[calc(100%+8px)]
-            z-[9999]
+            z-[99]
             min-w-[220px]
             overflow-hidden
             rounded-[6px]
