@@ -7,6 +7,9 @@ const { discounts, ui } = homepage;
 
 export default function DiscountedSection() {
   return (
+    <div className="w-full flex items-center justify-center">
+
+
     <section className="container pt-[63px] pb-[58px] 2xl:py-[80px]">
       <Heading as="h2" variant="section" className="mb-[32px] tracking-normal">
         {discounts.title}
@@ -27,5 +30,6 @@ export default function DiscountedSection() {
         ))}
       </ProductGrid>
     </section>
+    </div>
   );
 }

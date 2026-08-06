@@ -12,35 +12,35 @@ const cartStrip = [
       name: "Apple iPhone 14 Pro Max 128Gb Deep Purple",
       serialNumber: "#25139526913984",
       image: "/website/cart/iphone.png",
-      price: 1000,
+      price: 1399,
       quantity: 1,
   },
   {
     id: 2,
     name: "AirPods Max Silver",
-    serialNumber: "#25139526913985",
+    serialNumber: "#53459358345",
     image: "/website/cart/headphone.png",
-    price: 1000,
+    price: 549,
     quantity: 1,
   },
   {
     id: 3,
     name: "Apple Watch Series 9 GPS 41mm Starlight Aluminium ",
-    serialNumber: "#25139526913986",
+    serialNumber: "#63632324",
     image: "/website/cart/watch.png",
-    price: 1000,
+    price: 399,
     quantity: 1,
   },
 ];
 export default function CartPage() {
   return (
-    <div>
+    <div className="w-full flex flex-col items-center justify-center">
       <SeoHeader title="Cart" description="Cart" />
       <div className="container">
-        <div className="grid lg:grid-cols-2 gap-[48px] my-[12px] md:my-[112px]">
+        <div className="grid lg:grid-cols-2 gap-[48px] my-[12px] md:my-[111px]">
           <div>
             <Heading as="h2" variant="cartTitle">ShoppingCart</Heading>
-            <div className="pt-[32px] flex flex-col gap-[16px] lg:gap-[40px]">
+            <div className="pt-[32px] flex flex-col gap-[16px] lg:gap-[33px]">
               {cartStrip.map((item: any)=>{
                 return(
                   <CartStrip key={item.id} product={item} />
@@ -55,7 +55,7 @@ export default function CartPage() {
             <Heading as="h2" variant="cart">Order Summary</Heading>
             <div className="flex flex-col gap-[24px] pt-[40px]">
               <div className="flex flex-col gap-[8px]">
-                <Paragraph as="p" type="cart">Discount code/Promo code</Paragraph>
+                <Paragraph as="p" type="cart">Discount code / Promo code</Paragraph>
                 <Input type="text" placeholder="Code" className="w-full" inputClassName="w-full" variant="base" onChange={() => {}} />
               </div>
               <div className="flex flex-col gap-[8px]">

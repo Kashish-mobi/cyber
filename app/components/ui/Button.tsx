@@ -14,6 +14,7 @@ const buttonVariants = {
   ghost: "bg-transparent text-primary",
   page:"bg-surface-card text-primary h-[32px] w-[32px] rounded-[5px] lg:rounded-[8px] hover:bg-primary hover:text-secondary transition-all duration-300", 
   "active-page":"bg-primary text-secondary border border-primary h-[32px] w-[32px] rounded-[5px] lg:rounded-[8px] hover:bg-primary hover:text-secondary transition-all duration-300",
+  icon: "bg-transparent text-primary h-[24px] w-[24px] hover:font-bold transition-all duration-300",
 } as const;
 
 export type ButtonVariant = keyof typeof buttonVariants;
