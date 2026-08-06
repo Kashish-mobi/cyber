@@ -13,6 +13,8 @@ const paragraphStyles = {
   price: "text-[24px] font-[600] leading-[24px]",
   filterOptions: "text-[15px] font-[500] leading-[24px] tracking-[0px]",
   filterCount: "text-[12px] font-[400] leading-[24px] tracking-[0px]",
+  cart: "text-[14px] font-[500] leading-[16px] tracking-[0px]",
+  cartTotal: "text-[16px] font-[500] leading-[32px] tracking-[3%]",
 } as const;
 
 export type ParagraphType = keyof typeof paragraphStyles;

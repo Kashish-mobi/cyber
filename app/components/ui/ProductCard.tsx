@@ -6,6 +6,7 @@ import Button from "./Button";
 import Heading from "./Heading";
 import Paragraph from "./Paragraph";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 
 /**
  * Single source of truth for product card UI (PDP + Discount).
@@ -49,7 +50,7 @@ export default function ProductCard({
   // One title block like PDP — keeps card height consistent
   const displayTitle = title2 ? `${title} ${title2}` : title;
   const [isWishlist, setIsWishlist] = useState(false);
-
+  const router = useRouter();
   const handleWishlist = () => {
     setIsWishlist(!isWishlist);
   };
@@ -89,7 +90,9 @@ export default function ProductCard({
         </Paragraph>
       </div>
 
-      <Button variant="solid" text={buttonText} className={cardStyles.button} />
+      <Button variant="solid" text={buttonText} className={cardStyles.button} onClick={() => {
+        router.push(`/products/${id}`);
+      }} />
     </div>
   );
 }

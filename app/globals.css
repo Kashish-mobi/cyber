@@ -23,6 +23,8 @@
   --color-surface-light: #f1f1f1;
   --color-surface-popular: #f9f9f9;
   --color-surface-popular-alt: #eaeaea;
+  --color-surface-gray: #EBEBEB;
+  --color-surface-gray-alt: #545454;
 
   /* Sections / panels */
   --color-hero: #211c24;

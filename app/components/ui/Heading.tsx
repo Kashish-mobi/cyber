@@ -18,6 +18,8 @@ const headingStyles = {
   card: "text-[16px] font-[500] leading-[24px] tracking-[0] text-primary text-center",
   footer: "text-[16px] leading-[16px] font-[600] tracking-[0px] text-secondary",
   filter: "text-primary text-[18px] font-[500] leading-[24px] tracking-[0.5px]",
+  cart: "text-primary text-[20px] font-[700] leading-[16px] tracking-[0px]",
+  cartTitle: "text-primary text-[24px] font-[500] leading-[24px] tracking-[0.7px]",
 } as const;
 
 type HeadingProps = {
