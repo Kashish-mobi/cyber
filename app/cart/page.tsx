@@ -37,13 +37,13 @@ export default function CartPage() {
     <div className="w-full flex flex-col items-center justify-center">
       <SeoHeader title="Cart" description="Cart" />
       <div className="container">
-        <div className="grid lg:grid-cols-2 gap-[48px] my-[12px] md:my-[111px]">
+        <div className="grid lg:grid-cols-2 lg:gap-[48px] mt-[40px] mb-[38px] lg:my-[111px]">
           <div>
             <Heading as="h2" variant="cartTitle">ShoppingCart</Heading>
-            <div className="pt-[32px] flex flex-col gap-[16px] lg:gap-[33px]">
-              {cartStrip.map((item: any)=>{
+            <div className="pt-[32px] flex flex-col gap-[32px] md:gap-[16px] lg:gap-[33px]">
+              {cartStrip.map((item: any, index: number)=>{
                 return(
-                  <CartStrip key={item.id} product={item} />
+                  <CartStrip key={item.id} product={item} isLast={index === cartStrip.length - 1} />
                 )
               })}
             </div>
@@ -51,7 +51,7 @@ export default function CartPage() {
           </div>
 
 
-          <div className="border-[1px] border-surface-gray rounded-[10px] lg:px-[64px] px-[16px] py-[56px]">
+          <div className="border-[1px] border-surface-gray rounded-[10px] lg:px-[64px] px-[16px] pt-[55px] pb-[56px] 2xl:py-[56px]">
             <Heading as="h2" variant="cart">Order Summary</Heading>
             <div className="flex flex-col gap-[24px] pt-[40px]">
               <div className="flex flex-col gap-[8px]">

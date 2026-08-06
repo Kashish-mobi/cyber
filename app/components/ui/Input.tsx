@@ -22,7 +22,7 @@ const Input = ({ type, placeholder, className, inputClassName, value, inlineButt
         <div className="relative">
             <input type={type} placeholder={placeholder} className={`${variant ? inputStyles[variant] : ""} ${inputClassName} ${className}`} value={value} onChange={onChange} />
             {inlineButton && (
-                <Button variant="dark" text={buttonText} className="absolute right-[16px] top-1/2 -translate-y-1/2 !h-[32px] !min-w-[77px] !text-[12px] !leading-[16px] !px-[8px]" onClick={btnAction} />
+                <Button variant="dark" text={buttonText} className="absolute right-[16px] top-1/2 -translate-y-1/2 !h-[32px] !min-w-[77px] !text-[12px] !leading-[16px] !px-[8px] !py-0" onClick={btnAction} />
             )}
         </div>
     )

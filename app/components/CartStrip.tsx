@@ -19,10 +19,10 @@ const QuantitySelector = ({ quantity, setQuantity }: { quantity: number, setQuan
   )
 }
 
-export default function CartStrip({ product }: { product: any }) {
+export default function CartStrip({ product, isLast }: { product: any, isLast: boolean }) {
   const [quantity, setQuantity] = useState(product.quantity);
   return (
-    <div className="grid grid-cols-[auto_1fr] items-center gap-x-[16px] gap-y-[16px] border-b-[0.5px] border-surface-line-gray pt-[24px] pb-[31px] lg:flex lg:flex-col lg:items-center lg:gap-[24px] 2xl:flex-row 2xl:justify-between 2xl:gap-0">
+    <div className={`grid grid-cols-[auto_1fr] items-center gap-x-[16px] gap-y-[8px] border-b-[0.5px] border-surface-line-gray pt-[24px] pb-[56px] 2xl:pb-[31px] lg:flex lg:flex-col lg:items-center lg:gap-[24px] 2xl:flex-row 2xl:justify-between 2xl:gap-0 ${isLast ? '!border-b-0' : 'border-b'}`}>
       <div className="contents lg:flex lg:items-center lg:gap-4">
         <Image
           src={product.image}
