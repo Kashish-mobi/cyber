@@ -15,6 +15,9 @@ export default function PDPSection() {
   const [activeTab, setActiveTab] = useState<TabId>("new-arrivals");
 
   return (
+    <div className="w-full flex justify-center">
+
+
     <section className="container py-[56px]">
       <div className="mb-[26px] flex w-full items-center gap-[32px] overflow-x-auto scrollbar-hide 2xl:mb-[32px]">
         {tabs.map((tab) => (
@@ -52,5 +55,6 @@ export default function PDPSection() {
         ))}
       </ProductGrid>
     </section>
+    </div>
   );
 }
