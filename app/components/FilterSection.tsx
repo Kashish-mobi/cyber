@@ -192,7 +192,7 @@ export function FilterSectionDesktop() {
 
   return (
     <div className="flex flex-col gap-[23px]">
-      {filterSectionData.filters.map((filter) => {
+      {filterSectionData.filters.filter(filter => filter.label !== "Price").map((filter) => {
         const isOpen = openFilter === filter.label;
 
         return (
@@ -225,7 +225,6 @@ export function FilterSectionDesktop() {
               }`}
             >
               {/* Price */}
-              {filter.label === "Price" && <PriceUI />}
 
               {/* Other filters */}
               {filter.options.length > 0 && (
