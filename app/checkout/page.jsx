@@ -104,9 +104,9 @@ const AddressForm = () => {
           <PlusLine />  
           <Paragraph type='cart'>Add New Address</Paragraph>
         </div>
-        <div className='flex  items-center justify-end gap-[24px] pt-[16px] cursor-pointer'>
-            <Button variant='dark' className='!h-[64px]' onClick={handleBack}>Back</Button>
-            <Button variant='fill-dark' className='!h-[64px]' onClick={handleNext}>Next</Button>
+        <div className='flex  items-center justify-end gap-[24px] pt-[32px] cursor-pointer'>
+            <Button variant='dark' className='!h-[64px] !w-[210px]' onClick={handleBack}>Back</Button>
+            <Button variant='fill-dark' className='!h-[64px] !w-[210px]' onClick={handleNext}>Next</Button>
         </div>
     </div>
   )

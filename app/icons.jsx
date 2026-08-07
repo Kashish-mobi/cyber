@@ -352,19 +352,8 @@ export const Edit = () => {
   }
 export const PlusLine = () => {
   return(
-    <svg width="1120" height="24" viewBox="0 0 1120 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-<line y1="11.75" x2="548" y2="11.75" stroke="url(#paint0_linear_4812_253)" strokeWidth="0.5" strokeDasharray="3 3"/>
-<path fill-rule="evenodd" clip-rule="evenodd" d="M572 12C572 18.6274 566.627 24 560 24C553.373 24 548 18.6274 548 12C548 5.37258 553.373 0 560 0C566.627 0 572 5.37258 572 12ZM560 18C559.448 18 559 17.5523 559 17V13H555C554.448 13 554 12.5523 554 12C554 11.4477 554.448 11 555 11H559V7C559 6.44771 559.448 6 560 6C560.552 6 561 6.44771 561 7V11H565C565.552 11 566 11.4477 566 12C566 12.5523 565.552 13 565 13H561V17C561 17.5523 560.552 18 560 18Z" fill="black"/>
-<line x1="1120" y1="12.25" x2="572" y2="12.25" stroke="url(#paint1_linear_4812_253)" strokeWidth="0.5" strokeDasharray="3 3"/>
-<defs>
-<linearGradient id="paint0_linear_4812_253" x1="555.117" y1="12" x2="0" y2="12" gradientUnits="userSpaceOnUse">
-<stop/>
-<stop offset="1" stopColor="#E6E6E6"/>
-</linearGradient>
-<linearGradient id="paint1_linear_4812_253" x1="564.883" y1="12" x2="1120" y2="12" gradientUnits="userSpaceOnUse">
-<stop/>
-<stop offset="1" stopColor="#E6E6E6"/>
-</linearGradient>
-</defs>
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fillRule="evenodd" clipRule="evenodd" d="M24 12C24 18.6274 18.6274 24 12 24C5.37258 24 0 18.6274 0 12C0 5.37258 5.37258 0 12 0C18.6274 0 24 5.37258 24 12ZM12 18C11.4477 18 11 17.5523 11 17V13H7C6.44772 13 6 12.5523 6 12C6 11.4477 6.44772 11 7 11H11V7C11 6.44771 11.4477 6 12 6C12.5523 6 13 6.44771 13 7V11H17C17.5523 11 18 11.4477 18 12C18 12.5523 17.5523 13 17 13H13V17C13 17.5523 12.5523 18 12 18Z" fill="black"/>
 </svg>
+
   )}
