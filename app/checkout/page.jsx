@@ -5,6 +5,7 @@ import Heading from '@/app/components/ui/Heading'
 import  Radio  from '@/app/components/ui/Radio'
 import  Paragraph  from '@/app/components/ui/Paragraph'
 import  Button  from '@/app/components/ui/Button'
+import DateSelector from '@/app/components/ui/DateSelector'
 const checkoutSteps = [
     {
         id: 1,
@@ -45,6 +46,31 @@ const addresses = [
       isDefault: false,
     },
   ];
+  const shippingMethods = [
+    {
+      "id": 1,
+      "price": "Free",
+      "title": "Regularly shipment",
+      "date": "17 Oct, 2023",
+      "selected": true
+    },
+    {
+      "id": 2,
+      "price": "$8.50",
+      "title": "Get your delivery as soon as possible",
+      "date": "1 Oct, 2023",
+      "selected": false
+    },
+    {
+      "id": 3,
+      "price": null,
+      "title": "Schedule",
+      "description": "Pick a date when you want to get your delivery",
+      "date": null,
+      "datePlaceholder": "Select Date",
+      "selected": false
+    }
+  ]
 const TypeStripe = ({ type }) => {
   return (
     <div className='bg-primary px-[8px] rounded-[4px] h-[23px] flex items-center justify-center'>
@@ -106,11 +132,44 @@ const AddressForm = () => {
     </div>
   )
 }
-const ShippingForm = () => {
+const ShippingForm = ({ shippingMethods }) => {
   return (
-    <div className='flex flex-col gap-[32px]'>
-      <Heading as='h3' variant='checkoutStepTitle'>Shipping</Heading>
+    <>
+    <div className='flex flex-col gap-[16px] md:gap-[15px]'>
+      <div className='mb-[16px]'>
+     <Heading as='h3' variant='checkoutStepTitle'>Shipment Method</Heading>
+     </div>
+    {shippingMethods.map((shippingMethod) => (
+    
+     
+      <div className='bg-white border border-gray-200 p-[24px] rounded-[8px]' key={shippingMethod.id}>
+      <div className='flex flex-col gap-[24px]'>
+        <div className='grid grid-cols-2 items-center justify-between '>
+         
+          <div className='flex flex-col md:flex-row items-start gap-[8px] md:gap-[16px]'>
+          <Radio
+            id='shipping-method-1'
+            name='shipping-method'
+            value='shipping-method-1'
+            checked={true}
+            onChange={() => {}}
+            width='24px'
+            height='24px'
+          />
+            {shippingMethod.price && <Paragraph type='shipping'>{shippingMethod.price}</Paragraph>}
+            {shippingMethod.title && <Paragraph type='shipping'>{shippingMethod.title}</Paragraph>}
+            {shippingMethod.description && <Paragraph type='shipping'>{shippingMethod.description}</Paragraph>}
+          </div>
+          <div className='col-span-1 flex items-center justify-end'>
+            {shippingMethod.date ? <Paragraph type='shipping'>{shippingMethod.date}</Paragraph> : <DateSelector type="calendar" />}
+          </div>
+        </div>
+      </div>
+     
     </div>
+    ))}
+     </div>
+    </>
   )
 }
 const PaymentForm = () => {
@@ -121,7 +180,7 @@ const PaymentForm = () => {
   )
 }
 export default function CheckoutPage() {
-  const [step, setStep] = useState(1)
+  const [step, setStep] = useState(2)
   // Mobile: always show current + next (or last two when on final step)
   const mobileStart = Math.min(step - 1, checkoutSteps.length - 2)
   const mobileSteps = checkoutSteps.slice(mobileStart, mobileStart + 2)
@@ -131,7 +190,7 @@ export default function CheckoutPage() {
     const tone = isActive ? '!text-primary' : '!text-step-muted'
     const { Icon } = checkoutStep
     return (
-      <div key={checkoutStep.id} className='flex items-center gap-[8px] w-[160px] shrink-0 md:w-auto'>
+      <div key={checkoutStep.id} className='flex items-center gap-[8px] w-[160px] shrink-0 '>
         <Icon className={tone} />
         <div>
           <Heading as='h3' variant='checkoutStep' className={tone}>
@@ -158,7 +217,7 @@ export default function CheckoutPage() {
         </div>
         <div className='my-[48px] flex flex-col gap-[32px]'>
           {step === 1 && <AddressForm />}
-          {step === 2 && <ShippingForm />}
+          {step === 2 && <ShippingForm shippingMethods={shippingMethods} />}
           {step === 3 && <PaymentForm />}
           <div className='flex items-center justify-end gap-[24px] pt-[32px]'>
             <Button
