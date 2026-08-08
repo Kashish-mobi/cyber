@@ -15,7 +15,7 @@ const paragraphStyles = {
   filterCount: "text-[12px] font-[400] leading-[24px] tracking-[0px]",
   cart: "text-[14px] font-[500] leading-[16px] tracking-[0px]",
   cartTotal: "text-[16px] font-[500] leading-[32px] tracking-[3%]",
-  address: "text-[18px] font-[500] leading-[24px] tracking-[0px]",
+  address: "text-[18px] font-[400] leading-[24px] tracking-[0px]",
   typeStripe: "text-[12px] font-[500] leading-[1em] tracking-[0px]",
   cartQuantity: "text-[16px] font-[500] leading-[32px] tracking-[0px] w-[40px] text-center border-[0.5px] border-surface-gray-light rounded-[4px] ",
 } as const;

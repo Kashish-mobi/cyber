@@ -10,19 +10,19 @@ const checkoutSteps = [
         id: 1,
         step: 1,
         title: 'Address',
-        icon: <Address />,
+        Icon: Address,
     },
     {
         id: 2,
         step: 2,
         title: 'Shipping',
-        icon: <Payment />,
+        Icon: Shipping,
     },
     {
         id: 3,
         step: 3,
         title: 'Payment',
-        icon: <Shipping />,
+        Icon: Payment,
     },
 ]
 const addresses = [
@@ -54,100 +54,132 @@ const TypeStripe = ({ type }) => {
 }
 const AddressCard = ({ address }) => {
   return (
-    <div className='bg-surface-card p-[24px] rounded-[8px] flex justify-between items-center'>
+    <div className='bg-surface-card p-[24px] rounded-[8px] flex flex-col gap-[16px] md:flex-row md:justify-between md:items-center md:gap-0'>
       <div className='flex items-start gap-[16px]'>
         <Radio
-          id={address.id}
+          id={`address-${address.id}`}
           name='address'
           value={address.id}
-          checked={address.id === address.id}
+          checked={address.isDefault}
           onChange={() => {}}
           width='24px'
           height='24px'
         />
-         <div className='flex flex-col items-start justify-start gap-[16px]'>
-            <div className='flex items-center gap-[16px]'>
+        <div className='flex flex-col items-start gap-[16px] flex-1 min-w-0'>
+          <div className='flex items-center md:gap-[16px] gap-[25px]'>
             <Paragraph type='address'>{address.address}</Paragraph>
             <TypeStripe type={address.type} />
+          </div>
+          {/* Mobile: details + actions share one row under title */}
+          <div className='flex justify-between items-center md:items-start md:gap-[16px] w-full md:contents '>
+            <div className='flex flex-col items-start gap-[8px] md:gap-[8px]'>
+              <Paragraph type='address' className='!tracking-[-1.1px]'>{address.fullAddress}</Paragraph>
+              <Paragraph type='address' className='!tracking-[-1.1px]'>{address.phone}</Paragraph>
             </div>
-
-         <div className='flex flex-col items-start justify-start gap-[8px]'>
-         <Paragraph type='address' className='!tracking-[-1.1px]'>{address.fullAddress}</Paragraph>
-         <Paragraph type='address' className='!tracking-[-1.1px]'>{address.phone}</Paragraph>
-         </div>
-         </div>
-       </div>
-       <div className='flex items-center gap-[24px]'>
+            <div className='flex items-center gap-[24px] shrink-0 md:hidden mt-[-40px] md:mt-0'>
+              <Edit />
+              <Delete />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className='hidden md:flex items-center gap-[24px]'>
         <Edit />
         <Delete />
-       </div>
-       
-     </div>
-   )
- }
+      </div>
+    </div>
+  )
+}
 const AddressForm = () => {
-  const handleBack = () => {
-    setStep(step - 1)
-  }
-  const handleNext = () => {
-    setStep(step + 1)
-  }
   return (
-    <div className='my-[48px] flex flex-col gap-[32px]'>
+    <div className='flex flex-col gap-[32px]'>
       <Heading as='h3' variant='checkoutStepTitle'>Select Address</Heading>
-      <div className='flex flex-col gap-[24px]'>   
-          {addresses.map((address) => (
-            <AddressCard key={address.id} address={address} />
-          ))}
-        </div>
-        <div className='flex items-center justify-center gap-[8px] pt-[16px] cursor-pointer flex-col'>
-          <PlusLine />  
-          <Paragraph type='cart'>Add New Address</Paragraph>
-        </div>
-        <div className='flex  items-center justify-end gap-[24px] pt-[32px] cursor-pointer'>
-            <Button variant='dark' className='!h-[64px] !w-[210px]' onClick={handleBack}>Back</Button>
-            <Button variant='fill-dark' className='!h-[64px] !w-[210px]' onClick={handleNext}>Next</Button>
-        </div>
+      <div className='flex flex-col gap-[24px]'>
+        {addresses.map((address) => (
+          <AddressCard key={address.id} address={address} />
+        ))}
+      </div>
+      <div className='flex items-center justify-center gap-[8px] pt-[16px] cursor-pointer flex-col'>
+        <PlusLine />
+        <Paragraph type='cart'>Add New Address</Paragraph>
+      </div>
     </div>
   )
 }
 const ShippingForm = () => {
   return (
-    <div>
+    <div className='flex flex-col gap-[32px]'>
       <Heading as='h3' variant='checkoutStepTitle'>Shipping</Heading>
     </div>
   )
 }
 const PaymentForm = () => {
   return (
-    <div>
+    <div className='flex flex-col gap-[32px]'>
       <Heading as='h3' variant='checkoutStepTitle'>Payment</Heading>
     </div>
   )
 }
 export default function CheckoutPage() {
-    const [step, setStep] = useState(1)
-  return (
-    <div>
-      <div className='container'>
-        <div className='md:py-[72px] py-[40px]'>
-            <div className='md:flex md:items-center md:justify-between'>
-                {checkoutSteps.map((step) => (
-                    <div key={step.id} className='flex items-center gap-[8px] lg:w-[160px]'>
-                       {step.icon}
-                       <div>
-                        <Heading as='h3' variant='checkoutStep'>Step {step.step}</Heading>
-                        <Heading as='h4' variant='checkoutStepTitle'>{step.title}</Heading>
-                        </div>
-                    </div>
-                ))}
-            </div>
+  const [step, setStep] = useState(1)
+  // Mobile: always show current + next (or last two when on final step)
+  const mobileStart = Math.min(step - 1, checkoutSteps.length - 2)
+  const mobileSteps = checkoutSteps.slice(mobileStart, mobileStart + 2)
+
+  const renderStep = (checkoutStep) => {
+    const isActive = checkoutStep.step === step
+    const tone = isActive ? '!text-primary' : '!text-step-muted'
+    const { Icon } = checkoutStep
+    return (
+      <div key={checkoutStep.id} className='flex items-center gap-[8px] w-[160px] shrink-0 md:w-auto'>
+        <Icon className={tone} />
+        <div>
+          <Heading as='h3' variant='checkoutStep' className={tone}>
+            Step {checkoutStep.step}
+          </Heading>
+          <Heading as='h4' variant='checkoutStepTitle' className={tone}>
+            {checkoutStep.title}
+          </Heading>
         </div>
-        {/* step 1 */}
-        {step === 1 && <AddressForm />}
-        {step === 2 && <ShippingForm />}
-        {step === 3 && <PaymentForm />}
-    </div>
-    </div>
+      </div>
     )
+  }
+
+  return (
+    <div className='flex justify-center'>
+      <div className='container'>
+        <div className='md:py-[72px] py-[32px]'>
+          <div className='flex items-center gap-[21px] md:hidden'>
+            {mobileSteps.map(renderStep)}
+          </div>
+          <div className='hidden md:flex md:items-center md:justify-between gap-[21px]'>
+            {checkoutSteps.map(renderStep)}
+          </div>
+        </div>
+        <div className='my-[48px] flex flex-col gap-[32px]'>
+          {step === 1 && <AddressForm />}
+          {step === 2 && <ShippingForm />}
+          {step === 3 && <PaymentForm />}
+          <div className='flex items-center justify-end gap-[24px] pt-[32px]'>
+            <Button
+              variant='dark'
+              className='!h-[64px] md:!w-[210px] !w-[158px] !min-w-[158px]'
+              onClick={() => setStep((s) => Math.max(1, s - 1))}
+            >
+              Back
+            </Button>
+            {step < 3 && (
+              <Button
+                variant='fill-dark'
+                className='!h-[64px] md:!w-[210px] !w-[158px] !min-w-[158px]'
+                onClick={() => setStep((s) => s + 1)}
+              >
+                Next
+              </Button>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  )
 }

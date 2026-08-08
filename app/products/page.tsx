@@ -28,6 +28,7 @@ export default function ProductsPage() {
     setCurrentPage(page);
   };
   return (
+    <div className="flex justify-center">
     <div className="container">
       <BreadCrumbs
         items={[
@@ -115,6 +116,7 @@ export default function ProductsPage() {
           />
         </div>
       </div>
+    </div>
     </div>
   );
 }
