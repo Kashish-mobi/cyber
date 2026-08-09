@@ -51,10 +51,10 @@ function PriceUI() {
     <div className="flex w-full flex-col gap-[12px] pt-[26px]">
       {/* Labels */}
       <div className="flex w-full items-center justify-between">
-        <span className="text-[14px] font-[400] leading-[1] text-[#A7A7A7]">
+        <span className="text-[14px] font-[400] leading-[1] text-muted-light">
           From
         </span>
-        <span className="text-[14px] font-[400] leading-[1] text-[#A7A7A7]">
+        <span className="text-[14px] font-[400] leading-[1] text-muted-light">
           To
         </span>
       </div>

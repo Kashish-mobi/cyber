@@ -18,6 +18,13 @@ const paragraphStyles = {
   address: "text-[18px] font-[400] leading-[24px] tracking-[0px]",
   typeStripe: "text-[12px] font-[500] leading-[1em] tracking-[0px]",
   cartQuantity: "text-[16px] font-[500] leading-[32px] tracking-[0px] w-[40px] text-center border-[0.5px] border-surface-gray-light rounded-[4px] ",
+  productPrice:"text-[32px] font-[600] leading-[48px] tracking-[2px] text-primaryp",
+  productOriginalPrice:"text-[24px] font-[400] leading-[32px] tracking-[0.1px] text-primary-light line-through",
+  productColor:"text-[15px] font-[500] leading-[24px] tracking-[0px] text-primary",
+  productDescription:"text-[16px] font-[400] leading-[24px] tracking-[0.1px]",
+  productDescription2:"text-[15px] font-[400] leading-[24px] tracking-[0.1px]",
+  form2:"text-[15px] font-[400] leading-[16px] tracking-[-0.2px]",
+  starLabel:"text-[18px] font-[400] leading-[16px] tracking-[-0.2px]",
 } as const;
 
 export type ParagraphType = keyof typeof paragraphStyles;

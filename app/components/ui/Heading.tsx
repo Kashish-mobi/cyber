@@ -24,6 +24,7 @@ const headingStyles = {
   cartTotal: "text-primary text-[20px] font-[700] leading-[32px] tracking-[3%px]",
   checkoutStep: "text-primary text-[14px] font-[500] leading-[16px] tracking-[0.7px]",
   checkoutStepTitle: "text-primary text-[19px] font-[500] leading-[24px] tracking-[0.7px]",
+  productTitle: "text-primary text-[40px] font-[500] leading-[40px] tracking-[0.4px]",
 } as const;
 
 type HeadingProps = {

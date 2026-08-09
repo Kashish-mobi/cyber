@@ -15,6 +15,12 @@
   --color-light-muted: #D4D4D4;
   --color-border-light: #B5B5B5;
   --color-step-muted: #B2B2B2;
+  --color-primary-light: #A0A0A0;
+  --color-primary-border: #D5D5D5;
+  --color-card-light: #F4F4F4;
+  --color-muted-light: #A7A7A7;
+  --color-muted-dark: #4E4E4E;
+  --color-yellow-line: #FFB547;
 
   /* Surfaces */
   --color-surface: #f5f5f5;

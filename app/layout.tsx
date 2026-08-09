@@ -1,6 +1,6 @@
 import { Inter } from "next/font/google";
 import "./globals.css";
-import NextTopLoader from "nextjs-toploader";
+import TopLoader from "./components/TopLoader";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 
@@ -17,12 +17,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={inter.className}>
       <body className="antialiased">
-        <NextTopLoader
-          color="#000000"
-          height={3}
-          showSpinner={false}
-          template='<div class="bar" role="bar"><div class="peg"></div></div>'
-        />
+        <TopLoader />
         <Header />
         {children}
         <Footer />

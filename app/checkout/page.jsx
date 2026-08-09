@@ -6,6 +6,24 @@ import  Radio  from '@/app/components/ui/Radio'
 import  Paragraph  from '@/app/components/ui/Paragraph'
 import  Button  from '@/app/components/ui/Button'
 import DateSelector from '@/app/components/ui/DateSelector'
+import Tabs from '@/app/components/ui/Tabs'
+import Input from '@/app/components/ui/Input'
+import CheckBox from '@/app/components/ui/CheckBox'
+import CreditCardPreview from '@/app/components/ui/CreditCardPreview'
+
+const paymentTabs = [
+  { id: 'credit-card', label: 'Credit Card' },
+  { id: 'paypal', label: 'PayPal' },
+  { id: 'paypal-credit', label: 'PayPal Credit' },
+]
+
+function formatCardNumber(value) {
+  return value
+    .replace(/\D/g, '')
+    .slice(0, 16)
+    .replace(/(\d{4})(?=\d)/g, '$1 ')
+    .trim()
+}
 const checkoutSteps = [
     {
         id: 1,
@@ -173,14 +191,131 @@ const ShippingForm = ({ shippingMethods }) => {
   )
 }
 const PaymentForm = () => {
+  const [activeTab, setActiveTab] = useState('credit-card')
+  const [cardholderName, setCardholderName] = useState('')
+  const [cardNumber, setCardNumber] = useState('')
+  const [expDate, setExpDate] = useState('')
+  const [cvv, setCvv] = useState('')
+  const [sameAsBilling, setSameAsBilling] = useState(true)
+  const [paypalEmail, setPaypalEmail] = useState('')
+
+  const previewNumber = cardNumber || '4085 9536 8475 9530'
+  const previewName = cardholderName || 'Cardholder'
+
   return (
     <div className='flex flex-col gap-[32px]'>
       <Heading as='h3' variant='checkoutStepTitle'>Payment</Heading>
+      <Tabs
+        tabs={paymentTabs}
+        activeTab={activeTab}
+        onChange={setActiveTab}
+        className='mb-0 justify-between gap-0 2xl:mb-0'
+        tabClassName='text-center'
+      />
+
+      {activeTab === 'credit-card' && (
+        <div className='flex flex-col gap-[24px] '>
+          <div className='flex items-center justify-center'>
+            <CreditCardPreview cardNumber={previewNumber} cardholder={previewName} />
+          </div>
+          <div className='flex flex-col gap-[16px]'>
+            <Input
+              placeholder='Cardholder Name'
+              variant='base'
+              value={cardholderName}
+              onChange={(e) => setCardholderName(e.target.value)}
+            />
+            <Input
+              placeholder='Card Number'
+              variant='base'
+              inputMode='numeric'
+              value={cardNumber}
+              onChange={(e) => setCardNumber(formatCardNumber(e.target.value))}
+            />
+            <div className='grid grid-cols-2 gap-[16px]'>
+              <Input
+                placeholder='Exp. Date'
+                variant='base'
+                value={expDate}
+                onChange={(e) => setExpDate(e.target.value)}
+              />
+              <Input
+                placeholder='CVV'
+                type='password'
+                variant='base'
+                inputMode='numeric'
+                value={cvv}
+                onChange={(e) => setCvv(e.target.value.replace(/\D/g, '').slice(0, 4))}
+              />
+            </div>
+          </div>
+          <CheckBox
+            label='Same as billing address'
+            showLabel
+            checked={sameAsBilling}
+            onChange={setSameAsBilling}
+          />
+        </div>
+      )}
+
+      {activeTab === 'paypal' && (
+        <div className='flex flex-col gap-[24px]'>
+          <div className='rounded-[16px] border border-border-light bg-surface-card p-[24px] flex flex-col gap-[12px]'>
+            <Paragraph type='address'>Pay with PayPal</Paragraph>
+            <Paragraph type='cart' className='text-muted'>
+              Enter your PayPal email. You will be redirected to PayPal to complete your purchase securely.
+            </Paragraph>
+          </div>
+          <Input
+            type='email'
+            placeholder='PayPal Email'
+            variant='base'
+            value={paypalEmail}
+            onChange={(e) => setPaypalEmail(e.target.value)}
+          />
+          <CheckBox
+            label='Same as billing address'
+            showLabel
+            checked={sameAsBilling}
+            onChange={setSameAsBilling}
+          />
+        </div>
+      )}
+
+      {activeTab === 'paypal-credit' && (
+        <div className='flex flex-col gap-[24px]'>
+          <div className='rounded-[16px] border border-border-light bg-surface-card p-[24px] flex flex-col gap-[12px]'>
+            <Paragraph type='address'>PayPal Credit</Paragraph>
+            <Paragraph type='cart' className='text-muted'>
+              Buy now and pay over time with PayPal Credit. Subject to credit approval.
+            </Paragraph>
+          </div>
+          <Input
+            type='email'
+            placeholder='PayPal Email'
+            variant='base'
+            value={paypalEmail}
+            onChange={(e) => setPaypalEmail(e.target.value)}
+          />
+          <Input
+            placeholder='Full Name'
+            variant='base'
+            value={cardholderName}
+            onChange={(e) => setCardholderName(e.target.value)}
+          />
+          <CheckBox
+            label='Same as billing address'
+            showLabel
+            checked={sameAsBilling}
+            onChange={setSameAsBilling}
+          />
+        </div>
+      )}
     </div>
   )
 }
 export default function CheckoutPage() {
-  const [step, setStep] = useState(2)
+  const [step, setStep] = useState(3)
   // Mobile: always show current + next (or last two when on final step)
   const mobileStart = Math.min(step - 1, checkoutSteps.length - 2)
   const mobileSteps = checkoutSteps.slice(mobileStart, mobileStart + 2)
@@ -227,13 +362,20 @@ export default function CheckoutPage() {
             >
               Back
             </Button>
-            {step < 3 && (
+            {step < 3 ? (
               <Button
                 variant='fill-dark'
                 className='!h-[64px] md:!w-[210px] !w-[158px] !min-w-[158px]'
                 onClick={() => setStep((s) => s + 1)}
               >
                 Next
+              </Button>
+            ) : (
+              <Button
+                variant='fill-dark'
+                className='!h-[64px] md:!w-[210px] !w-[158px] !min-w-[158px]'
+              >
+                Pay
               </Button>
             )}
           </div>
