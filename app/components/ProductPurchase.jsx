@@ -173,14 +173,21 @@ export default function ProductPurchase({ product }) {
       <div className="col-span-1">
         <InfoCard product={product} />
 
-        <div className="pt-[32px] flex flex-col sm:flex-row gap-[16px]">
-          <Button variant="dark" className=" !min-w-0">
-            {product.ui.addToWishlist}
-          </Button>
-          <Button variant="fill-dark" className=" !min-w-0 ">
-            {product.ui.addToCart}
-          </Button>
-        </div>
+        <div className="w-full pt-[32px] flex flex-col sm:flex-row gap-[16px]">
+  <Button
+    variant="dark"
+    className="w-full sm:flex-1 !min-w-0 !h-[56px]"
+  >
+    {product.ui.addToWishlist}
+  </Button>
+
+  <Button
+    variant="fill-dark"
+    className="w-full sm:flex-1 !min-w-0 !h-[56px]"
+  >
+    {product.ui.addToCart}
+  </Button>
+</div>
 
         <div className="pt-[32px]">
           <div className="flex gap-[16px] sm:gap-[28px]">
