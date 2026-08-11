@@ -2,7 +2,7 @@ import Heading from "@/app/components/ui/Heading";
 import Paragraph from "@/app/components/ui/Paragraph";
 import Button from "@/app/components/ui/Button";
 import AppImage from "@/app/components/ui/Image";
-import { Star } from "@/app/icons";
+import { Star, UpArrow } from "@/app/icons";
 import { cn } from "@/lib/cn";
 import Input from "./ui/Input";
 
@@ -132,49 +132,63 @@ export default function ProductReviews({
     {items.map((review) => (
       <article
         key={review.id}
-        className="rounded-[12px] bg-surface-card p-[24px] flex flex-col gap-[16px]"
+        className="rounded-[12px] bg-surface-card py-[24px] px-[16px] flex flex-col gap-[16px]"
       >
-        <div className="flex items-start justify-between gap-[16px]">
-          <div className="flex items-center gap-[16px]">
-            <Avatar name={review.name} src={review.avatar || undefined} />
-            <div className="flex flex-col gap-[8px]">
+        <div className="flex  items-start justify-between gap-[18px]">
+        <Avatar name={review.name} src={review.avatar || undefined} />
+          <div className="flex flex-col items-start gap-[8px] justify-between w-full">
+         
+            <div className="flex items-start justify-between gap-[16px] w-full">
+              <div className="flex flex-col items-start gap-[8px]">
               <Paragraph type="address" className="!font-[500] !text-[18px]">
                 {review.name}
               </Paragraph>
-              <Stars rating={review.rating} />
-            </div>
-          </div>
-          <Paragraph type="cart" className="!text-muted-light !font-[400] shrink-0">
+              <Stars rating={review.rating} size="md" />
+              </div>
+
+           
+            
+              <Paragraph type="cart" className="!text-muted-light !font-[400] shrink-0">
             {review.date}
           </Paragraph>
-        </div>
+          </div>
 
-        <Paragraph type="body" className="!text-muted-nav !text-[15px] !leading-[24px]">
+          <Paragraph type="body" className="!text-muted-nav !text-[15px] !leading-[24px]">
           {review.comment}
         </Paragraph>
-
         {review.images?.length ? (
-          <div className="flex flex-wrap gap-[12px]">
+          <div className="flex flex-wrap gap-[8px]">
             {review.images.map((image) => (
               <AppImage
                 key={image}
                 src={image}
                 alt={`${review.name} review`}
-                width={72}
-                height={72}
-                className="h-[72px] w-[72px] rounded-[8px] object-cover bg-secondary"
+                width={118}
+                height={88}
+                className="h-[88px] w-[118px] rounded-[8px] object-cover bg-secondary"
               />
             ))}
           </div>
         ) : null}
+          </div>
+          
+          <div>
+         
+          </div>
+          
+        </div>
+
+       
+
+       
       </article>
     ))}
   </div>
 
   <div className="flex justify-center pt-[24px]">
-    <Button variant="dark" className="!min-w-[200px] !h-[48px]">
-      {viewMoreLabel}
-    </Button>
+  <Button variant="dark" className="!min-w-[216px] !h-[48px]">
+          {viewMoreLabel} <UpArrow />
+        </Button>
   </div>
   </>
   );

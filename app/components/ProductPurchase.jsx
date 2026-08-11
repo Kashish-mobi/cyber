@@ -34,35 +34,37 @@ function ProductGallery({ images, name }) {
   const [activeImage, setActiveImage] = useState(images[0]);
 
   return (
-    <div className="flex flex-col-reverse md:flex-row gap-[24px] items-center md:items-start">
-      <div className="flex md:flex-col gap-[16px]">
+    <div className="flex flex-col-reverse md:flex-row gap-[24px] items-center md:gap-[48px]">
+      <div className="flex md:flex-col gap-[24px]">
         {images.map((image) => (
           <button
             key={image}
             type="button"
             onClick={() => setActiveImage(image)}
             className={cn(
-              "h-[72px] w-[72px] rounded-[8px] overflow-hidden border bg-surface-card cursor-pointer",
-              activeImage === image ? "border-primary" : "border-transparent"
+              "relative h-[93px] w-[74px] rounded-[8px] overflow-hidden cursor-pointer",
             )}
           >
             <AppImage
               src={image}
               alt={name}
-              width={72}
-              height={72}
-              className="h-full w-full object-contain p-[8px]"
+              width={74}
+              height={93}
+              className="h-full w-full object-contain"
             />
+             {activeImage !== image && (
+          <div className="absolute inset-0 bg-white/60 pointer-events-none" />
+        )}
           </button>
         ))}
       </div>
-      <div className="flex-1 w-full min-h-[320px] md:min-h-[480px] flex items-center justify-center bg-surface-card rounded-[16px]">
+      <div className="flex-1 w-full min-h-[320px] md:min-h-[516px] flex items-center justify-center">
         <AppImage
           src={activeImage}
           alt={name}
           width={420}
           height={420}
-          className="w-full max-w-[420px] h-auto object-contain p-[24px]"
+          className="w-full max-w-[420px] h-auto object-contain"
           priority
         />
       </div>
@@ -163,7 +165,7 @@ function InfoCard({ product }) {
 
 export default function ProductPurchase({ product }) {
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-[48px]">
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-[48px] items-center">
       <div className="col-span-1">
         <ProductGallery images={product.images} name={product.name} />
       </div>

@@ -48,7 +48,11 @@ export default function ProductCard({
   onWishlist,
 }: ProductCardProps) {
   // One title block like PDP — keeps card height consistent
-  const displayTitle = title2 ? `${title} ${title2}` : title;
+  const displayTitle = title2 ?  <>
+  {title}
+  <br />
+  {title2}
+</> : title;
   const [isWishlist, setIsWishlist] = useState(false);
   const router = useRouter();
   const handleWishlist = () => {
@@ -70,7 +74,7 @@ export default function ProductCard({
       <div className={cardStyles.imageWrap}>
         <AppImage
           src={image}
-          alt={displayTitle}
+          alt={title as string}
           width={160}
           height={160}
           className={cardStyles.image}

@@ -11,7 +11,8 @@
     "addToWishlist": "Add to Wishlist",
     "addToCart": "Add to Cart",
     "viewMore": "View More",
-    "fromReviews": "from {count} reviews"
+    "fromReviews": "from {count} reviews",
+    "buyNow": "Buy Now"
   },
   "id": 1,
   "name": "Apple iPhone 14 Pro Max",
@@ -38,10 +39,10 @@
   ],
   "description": "Enhanced capabilities thanks to an enlarged display of 6.7 inches and work without recharging throughout the day. Incredible photos in weak, yes and in bright lighting using the new system with two cameras.",
   "images": [
-    "/website/products/pc1.png",
-    "/website/products/pc2.png",
-    "/website/products/pc3.png",
-    "/website/products/pc4.png"
+    "/website/pdp/1.png",
+    "/website/pdp/2.png",
+    "/website/pdp/3.png",
+    "/website/pdp/4.png"
   ],
   "delivery": [
     { "icon": "Delivery", "title": "Free Delivery", "time": "1-2 day" },
@@ -100,7 +101,7 @@
         "name": "Grace Carey",
         "rating": 4,
         "date": "24 January, 2023",
-        "avatar": "",
+        "avatar": "/website/reviews/1.png",
         "comment": "I was a bit nervous to be buying a secondhand phone from Amazon, but I couldn’t be happier with my purchase!! I have a pre-paid data plan so I was worried that this phone wouldn’t connect with my data plan, since the new phones don’t have the physical SIM tray anymore, but couldn’t have been easier! I bought an Unlocked black iPhone 14 Pro Max in excellent condition and everything is perfect. It was super easy to set up and the phone works and looks great. It truly was in excellent condition. Highly recommend!!!🖤"
       },
       {
@@ -108,7 +109,7 @@
         "name": "Ronald Richards",
         "rating": 5,
         "date": "24 January, 2023",
-        "avatar": "",
+        "avatar": "/website/reviews/2.png",
         "comment": "This phone has 1T storage and is durable. Plus all the new iPhones have a C port! Apple is phasing out the current ones! (All about the Benjamin’s) So if you want a phone that’s going to last grab an iPhone 14 pro max and get several cords and plugs."
       },
       {
@@ -116,11 +117,11 @@
         "name": "Darcy King",
         "rating": 4,
         "date": "24 January, 2023",
-        "avatar": "",
+        "avatar": "/website/reviews/3.png",
         "comment": "I might be the only one to say this but the camera is a little funky. Hoping it will change with a software update: otherwise, love this phone! Came in great condition",
         "images": [
-          "/website/products/pc5.png",
-          "/website/products/pc6.png"
+          "/website/reviews/r1.png",
+          "/website/reviews/r2.png"
         ]
       }
     ]
@@ -137,8 +138,8 @@
       },
       {
         "id": "discounted-product-2",
-        "title": "AirPods Max",
-        "title2": "Silver Starlight Aluminium",
+        "title": "AirPods Max Silver",
+        "title2": "Starlight Aluminium ",
         "price": 549,
         "image": "/website/discount/d2.png"
       },
@@ -151,8 +152,8 @@
       },
       {
         "id": "discounted-product-4",
-        "title": "Apple iPhone 14 Pro",
-        "title2": "1TB Gold (MQ2V3)",
+        "title": "Apple iPhone 14 Pro 1TB Gold",
+        "title2": "(MQ2V3)",
         "price": 1499,
         "image": "/website/discount/d4.png"
       }

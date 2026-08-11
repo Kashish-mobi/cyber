@@ -3,7 +3,7 @@ import Breadcrumbs from "@/app/components/BreadCrumbs";
 import ProductPurchase from "@/app/components/ProductPurchase";
 import ProductDetails from "@/app/components/ProductDetails";
 import ProductReviews from "@/app/components/ProductReviews";
-
+import DiscountedSection from "@/app/components/DiscountedSection";
 export default function ProductPage() {
   const product = productData;
 
@@ -35,8 +35,8 @@ export default function ProductPage() {
     </div>
   </div>
   <div className="flex flex-col justify-center items-center">
-  <div className="container py-[88px]">
-  <ProductReviews
+    <div className="container py-[88px]">
+      <ProductReviews
         title={product.reviews.title}
         rating={product.reviews.rating}
         totalReviews={product.reviews.totalReviews}
@@ -45,8 +45,16 @@ export default function ProductPage() {
         viewMoreLabel={product.ui.viewMore}
         fromReviewsLabel={product.ui.fromReviews}
       />
+    </div>
   </div>
-  </div>
+  <div className="flex flex-col justify-center items-center">
+    <DiscountedSection
+      title={product.relatedProducts.title}
+      items={product.relatedProducts.items}
+      buttonText={product.ui.buyNow ?? "Buy Now"}
+      currencySymbol={product.currency}
+    />
+      </div>
   </div>
   );
 }
