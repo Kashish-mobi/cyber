@@ -86,26 +86,46 @@ export default function ProductReviews({
 
   return (
     <>
-    <section className="flex flex-col gap-[48px]">
+    <section className="flex flex-col gap-[46px] md:gap-[48px]">
       <Heading as="h2" variant="section">
         {title}
       </Heading>
 
-      <div className="grid grid-cols-1 md:grid-cols-[184px_1fr] gap-[32px] md:gap-[60px] items-center">
+      <div className="grid grid-cols-1 md:grid-cols-[184px_1fr] gap-[60px] items-center">
         <div className="flex flex-col items-center justify-center gap-[16px] bg-surface-soft py-[32px] px-[32px] rounded-[12px]">
-          <Paragraph className="!text-[56px] !font-[500] !leading-[56px] !tracking-[-0.5px] text-primary">
+          <div className="flex items-center justify-center gap-[30px]">
+            <div className="flex flex-col items-center justify-center gap-[16px]">
+            <Paragraph className="!text-[56px] !font-[500] !leading-[56px] !tracking-[-0.5px] text-primary">
             {rating.toFixed(1)}
           </Paragraph>
-          
-          <Paragraph type="form2" className="!text-muted-light !font-[400]">
+          <div className="md:hidden block">
+ <Paragraph type="form2" className="!text-muted-light !font-[400]">
             {fromLabel}
           </Paragraph>
-          <Stars rating={rating} size="md" />
+          </div>
+         
+            </div>
+              
+          <div className="md:hidden block">
+            <Stars rating={rating} size="md" />
+          </div>
+          
+          </div>
+        
+          <div className="md:block hidden">
+            <Paragraph type="form2" className="!text-muted-light !font-[400]">
+            {fromLabel}
+          </Paragraph>
+          </div>
+          
+          <div className="md:block hidden">
+            <Stars rating={rating} size="md" />
+          </div>
         </div>
 
         <div className="flex flex-col gap-[25px] w-full">
           {ratingBreakdown.map((item) => (
-            <div key={item.label} className="grid grid-cols-[150px_1fr_32px] items-center gap-[18px]">
+            <div key={item.label} className="grid md:grid-cols-[150px_1fr_32px] grid-cols-[116px_1fr_32px] items-center gap-[18px]">
               <Paragraph type="starLabel" className="!text-muted-dark !font-[400]">
                 {item.label}
               </Paragraph>
@@ -123,7 +143,7 @@ export default function ProductReviews({
         </div>
       </div>
       <div className="relative w-full border-primary-border border-[1px] rounded-[12px] px-[16px]">
-        <Input placeholder="Leave a comment" className="!h-[62px] border-primary-border" inlineButton={true} buttonText="Submit" />
+        <Input placeholder="Leave comment" className="!h-[62px] border-primary-border" inlineButton={true} buttonText="Submit" />
       </div>
 
       
@@ -138,7 +158,7 @@ export default function ProductReviews({
         <Avatar name={review.name} src={review.avatar || undefined} />
           <div className="flex flex-col items-start gap-[8px] justify-between w-full">
          
-            <div className="flex items-start justify-between gap-[16px] w-full">
+            <div className="flex items-start justify-between md:gap-[16px] w-full">
               <div className="flex flex-col items-start gap-[8px]">
               <Paragraph type="address" className="!font-[500] !text-[18px]">
                 {review.name}
@@ -157,7 +177,7 @@ export default function ProductReviews({
           {review.comment}
         </Paragraph>
         {review.images?.length ? (
-          <div className="flex flex-wrap gap-[8px]">
+          <div className="flex  gap-[8px]">
             {review.images.map((image) => (
               <AppImage
                 key={image}
@@ -165,7 +185,7 @@ export default function ProductReviews({
                 alt={`${review.name} review`}
                 width={118}
                 height={88}
-                className="h-[88px] w-[118px] rounded-[8px] object-cover bg-secondary"
+                className="md:h-[88px] h-[68px] md:w-[118px] w-[88px] rounded-[8px] object-cover bg-secondary"
               />
             ))}
           </div>

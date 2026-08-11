@@ -54,17 +54,17 @@ export default function ProductDetails({
         {title}
       </Heading>
 
-      <Paragraph type="body" className="!text-muted-nav !text-[16px] !leading-[24px] !tracking-[-0.9px]">
+      <Paragraph type="body" className="!text-gray-desc !text-[16px] !leading-[24px] !tracking-[-0.9px]">
         {description}
       </Paragraph>
 
-      <div className="flex flex-col gap-[52px]">
+      <div className="flex flex-col md:gap-[52px] gap-[57px]">
         {sections.map((section) => (
           <div key={section.title} className="flex flex-col gap-[16px]">
             <Heading as="h3" variant="checkoutStepTitle" className="!text-[20px] !tracking-[0.2px]">
               {section.title}
             </Heading>
-            <div className="flex flex-col gap-[24px]">
+            <div className="flex flex-col gap-[23px] md:gap-[24px]">
               {section.specifications.map((spec) => (
                 <div
                   key={spec.name}

@@ -34,15 +34,15 @@ function ProductGallery({ images, name }) {
   const [activeImage, setActiveImage] = useState(images[0]);
 
   return (
-    <div className="flex flex-col-reverse md:flex-row gap-[24px] items-center md:gap-[48px]">
-      <div className="flex md:flex-col gap-[24px]">
+    <div className="flex flex-col-reverse xl:flex-row gap-[33px] items-center md:gap-[48px]">
+      <div className="flex xl:flex-col gap-[33px] md:gap-[24px]">
         {images.map((image) => (
           <button
             key={image}
             type="button"
             onClick={() => setActiveImage(image)}
             className={cn(
-              "relative h-[93px] w-[74px] rounded-[8px] overflow-hidden cursor-pointer",
+              "relative lg:h-[93px] lg:w-[74px] h-[67px] w-[56px] rounded-[8px] overflow-hidden cursor-pointer",
             )}
           >
             <AppImage
@@ -58,13 +58,13 @@ function ProductGallery({ images, name }) {
           </button>
         ))}
       </div>
-      <div className="flex-1 w-full min-h-[320px] md:min-h-[516px] flex items-center justify-center">
+      <div className="flex-1 w-full min-h-[329px] md:min-h-[516px] flex items-center justify-center">
         <AppImage
           src={activeImage}
           alt={name}
           width={420}
           height={420}
-          className="w-full max-w-[420px] h-auto object-contain"
+          className="w-full max-w-[263px] md:max-w-[420px] h-auto object-contain"
           priority
         />
       </div>
@@ -113,7 +113,7 @@ function InfoCard({ product }) {
           </div>
         </div>
 
-        <div className="flex gap-[16px] items-center w-full pt-[8px]">
+        <div className="grid grid-cols-4 gap-[8px] md:gap-[16px] items-center w-full pt-[8px]">
           {product.storage.map((storage) => (
             <button
               key={storage}
@@ -131,7 +131,7 @@ function InfoCard({ product }) {
           ))}
         </div>
 
-        <div className="grid grid-cols-2 xl:grid-cols-3 gap-[16px] items-center w-full pt-[8px]">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-[8px] md:gap-[16px] items-center w-full pt-[8px]">
           {product.specifications.map((specification) => {
             const Icon = iconMap[specification.icon];
             return (
@@ -154,7 +154,7 @@ function InfoCard({ product }) {
         </div>
 
         <div className="pt-[8px]">
-          <Paragraph type="body" className="!text-muted-nav">
+          <Paragraph type="body" className="!text-muted-nav !tracking-[0.35px]">
             {product.description}
           </Paragraph>
         </div>
@@ -165,7 +165,7 @@ function InfoCard({ product }) {
 
 export default function ProductPurchase({ product }) {
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-[48px] items-center">
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-[36px] md:gap-[48px] items-center">
       <div className="col-span-1">
         <ProductGallery images={product.images} name={product.name} />
       </div>
@@ -174,20 +174,20 @@ export default function ProductPurchase({ product }) {
         <InfoCard product={product} />
 
         <div className="pt-[32px] flex flex-col sm:flex-row gap-[16px]">
-          <Button variant="dark" className="flex-1 !min-w-0">
+          <Button variant="dark" className=" !min-w-0">
             {product.ui.addToWishlist}
           </Button>
-          <Button variant="fill-dark" className="flex-1 !min-w-0">
+          <Button variant="fill-dark" className=" !min-w-0 ">
             {product.ui.addToCart}
           </Button>
         </div>
 
         <div className="pt-[32px]">
-          <div className="flex flex-col sm:flex-row gap-[16px] sm:gap-[28px]">
+          <div className="flex gap-[16px] sm:gap-[28px]">
             {product.delivery.map((delivery) => {
               const Icon = iconMap[delivery.icon];
               return (
-                <div key={delivery.title} className="flex-1 flex items-center gap-[16px]">
+                <div key={delivery.title} className="flex-1 flex flex-col md:flex-row items-center justify-center gap-[16px]">
                   <div className="w-[56px] h-[56px] bg-card-light rounded-[8px] flex items-center justify-center shrink-0">
                     {Icon ? <Icon /> : null}
                   </div>

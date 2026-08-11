@@ -13,16 +13,16 @@ export default function ProductPage() {
       <div className="container mx-auto">
         <Breadcrumbs items={product.breadcrumbs} />
 
-        <div className="py-[48px] md:py-[72px] lg:py-[112px]">
+        <div className="py-[36px] md:py-[72px] lg:py-[112px]">
           <ProductPurchase product={product} />
         </div>
       </div>
 
       
     </div>
-    <div className="bg-surface-soft py-[80px] flex justify-center">
+    <div className="bg-surface-soft md:py-[80px] py-[40px] flex justify-center">
     <div className="container mx-auto flex flex-col gap-[64px] md:gap-[80px]">
-      <div className="bg-white py-[48px] px-[40px] rounded-[16px]">
+      <div className="bg-white md:py-[48px] py-[48px] px-[24px] md:px-[40px] rounded-[16px]">
         <ProductDetails
           title={product.details.title}
           description={product.details.description}
@@ -35,7 +35,7 @@ export default function ProductPage() {
     </div>
   </div>
   <div className="flex flex-col justify-center items-center">
-    <div className="container py-[88px]">
+    <div className="container md:py-[88px] py-[76px]">
       <ProductReviews
         title={product.reviews.title}
         rating={product.reviews.rating}
