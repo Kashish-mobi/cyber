@@ -196,7 +196,7 @@
       "cta": {
         "text": "Shop Now",
         "href": "/products",
-        "variant": "outline-dark"
+        "variant": "dark"
       },
       "className": "bg-surface-gray"
     }
